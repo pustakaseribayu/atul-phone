@@ -517,6 +517,120 @@ button:focus-visible{outline:2px solid #7A86C8; outline-offset:2px; border-radiu
 .ig-top .back svg{width:12px; height:20px}
 .ig-top .ig-logo{margin-left:10px; cursor:pointer}
 
+/* ---------- opening screens (disclaimer, choose a phone, intro) ---------- */
+.ob{position:fixed; inset:0; z-index:200; overflow-y:auto; -webkit-overflow-scrolling:touch; color:#ece6f4;
+  background:radial-gradient(120% 70% at 50% 0%, var(--obglow, rgba(232,207,134,.16)), transparent 60%), #0c0a13;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,sans-serif;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px); transition:opacity .6s ease, filter .6s ease}
+.ob[hidden]{display:none !important}
+.ob.leaving{opacity:0; filter:blur(6px); pointer-events:none}
+.ob-dust{position:fixed; inset:0; pointer-events:none; overflow:hidden}
+.ob-dust i{position:absolute; bottom:-10px; width:3px; height:3px; border-radius:50%; background:rgba(255,246,220,.55); filter:blur(.4px); animation:obdrift linear infinite}
+@keyframes obdrift{0%{transform:translate(0,0); opacity:0}10%{opacity:.8}90%{opacity:.5}100%{transform:translate(var(--dx,20px),-105vh); opacity:0}}
+.ob-scr{position:relative; min-height:100%; max-width:460px; margin:0 auto; padding:64px 28px 48px; display:flex; flex-direction:column}
+.ob-scr[hidden]{display:none}
+.ob-kick{font-size:11px; letter-spacing:3.5px; color:#e8cf86; font-weight:600; text-transform:uppercase}
+.ob-title{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; font-size:30px; letter-spacing:3px; font-weight:400; line-height:1.2; margin:14px 0 26px; text-transform:uppercase}
+.ob-p{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; font-size:17.5px; line-height:1.72; color:#d8d1e6; margin-bottom:18px}
+.ob-p.strong{color:#fff; font-style:italic}
+.ob-rule{width:46px; height:1px; background:linear-gradient(90deg, transparent, #e8cf86, transparent); margin:6px auto 26px}
+.ob-btn{display:block; width:100%; padding:16px 18px; border-radius:14px; border:1px solid rgba(232,207,134,.7); color:#fff4d6; background:rgba(232,207,134,.08);
+  font-size:13.5px; font-weight:600; letter-spacing:2px; text-transform:uppercase; text-align:center; margin-top:8px; transition:background .2s, transform .1s}
+.ob-btn:hover{background:rgba(232,207,134,.16)} .ob-btn:active{transform:scale(.98)}
+.ob-link{display:block; width:100%; padding:14px; color:#b9b0c9; font-size:14px; text-align:center; text-decoration:underline; text-underline-offset:4px; text-decoration-color:rgba(185,176,201,.4); margin-top:4px}
+.ob-fine{font-size:12.5px; line-height:1.55; color:#958ca8; text-align:center; margin-top:16px}
+.ob-spacer{flex:1; min-height:24px}
+.ob-warn{width:54px; height:54px; border-radius:50%; border:1px solid rgba(232,207,134,.55); display:grid; place-items:center; margin-bottom:22px; color:#e8cf86; font-family:Georgia,serif; font-size:26px; box-shadow:0 0 30px rgba(232,207,134,.15)}
+/* choose a phone */
+.ob-list{display:flex; flex-direction:column; gap:10px; margin-top:6px}
+.ob-card{display:flex; align-items:center; gap:16px; padding:14px 16px 14px 14px; border-radius:16px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); text-align:left; color:inherit; transition:background .2s, border-color .2s, transform .1s}
+.ob-card:hover{background:rgba(255,255,255,.07); border-color:var(--c)} .ob-card:active{transform:scale(.985)}
+.ob-spine{width:16px; height:52px; border-radius:3px 3px 1px 1px; background:var(--c); flex:none; position:relative; box-shadow:inset -3px 0 0 rgba(0,0,0,.25), 0 0 18px color-mix(in srgb, var(--c) 45%, transparent)}
+.ob-spine::before{content:""; position:absolute; left:3px; right:3px; top:9px; height:1.5px; background:#e8cf86; opacity:.85}
+.ob-card .num{font-size:11px; letter-spacing:2px; color:#958ca8}
+.ob-card b{display:block; font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-size:21px; font-weight:400; letter-spacing:1px; color:#fff; margin-top:1px}
+.ob-card small{font-size:12.5px; color:var(--c2, var(--c))}
+.ob-card .go{margin-left:auto; color:#958ca8; font-size:20px}
+/* intro */
+.ob-book{width:26px; height:84px; border-radius:4px 4px 2px 2px; background:var(--c); margin:0 auto 26px; position:relative;
+  box-shadow:inset -5px 0 0 rgba(0,0,0,.25), 0 0 40px color-mix(in srgb, var(--c) 60%, transparent); animation:obglow 4s ease-in-out infinite}
+.ob-book::before,.ob-book::after{content:""; position:absolute; left:5px; right:5px; height:2px; background:#e8cf86; opacity:.85}
+.ob-book::before{top:14px} .ob-book::after{top:20px}
+@keyframes obglow{50%{box-shadow:inset -5px 0 0 rgba(0,0,0,.25), 0 0 60px color-mix(in srgb, var(--c) 80%, transparent)}}
+.ob-intro .ob-kick,.ob-intro .ob-title{text-align:center}
+.ob-q{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-size:19px; line-height:1.55; color:#fff; font-style:italic; text-align:center; margin:6px 0 30px}
+.ob-confirm{border-top:1px solid rgba(255,255,255,.1); padding-top:24px; text-align:center}
+.ob-confirm .ob-kick{font-size:10.5px}
+.ob-confirm p{font-size:16px; color:#d8d1e6; margin:8px 0 14px}
+/* text appears line by line */
+.ob-scr.show .fx{animation:obin .9s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--i,0) * 180ms)}
+@keyframes obin{from{opacity:0; transform:translateY(10px); filter:blur(4px)}to{opacity:1; transform:none; filter:none}}
+@media (prefers-reduced-motion: reduce){ .ob-scr.show .fx,.ob-dust i,.ob-book{animation:none !important} }
+
+/* ---------- typing, sending, link cards, live calls ---------- */
+.composer input.mfield{flex:1; min-width:0; border:1px solid var(--line); border-radius:18px; padding:7px 14px; font:inherit; font-size:16px; background:var(--surface); color:var(--text)}
+.msend{width:32px; height:32px; border-radius:50%; background:#007aff; color:#fff; font-size:18px; font-weight:700; display:grid; place-items:center; flex:none; line-height:1}
+.msend:disabled{opacity:.35}
+.typing{display:inline-flex; gap:4px; padding:12px 14px; border-radius:19px; border-bottom-left-radius:5px; background:var(--bubble)}
+.typing i{width:7px; height:7px; border-radius:50%; background:var(--muted); animation:tdot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.18s} .typing i:nth-child(3){animation-delay:.36s}
+@keyframes tdot{0%,60%,100%{opacity:.35; transform:none}30%{opacity:1; transform:translateY(-3px)}}
+.lcard{display:block; width:230px; border-radius:16px; overflow:hidden; background:var(--surface2); border:1px solid var(--line); text-decoration:none; color:var(--text); margin-top:3px}
+.lcard .lc-top{height:86px; display:grid; place-items:center; color:#fff; font-family:"Iowan Old Style",Palatino,Georgia,serif; font-size:18px; letter-spacing:2px;
+  background:radial-gradient(circle at 70% 20%, rgba(255,246,220,.5) 0 10px, transparent 11px), linear-gradient(150deg,#2a2140,#6B3A7D 60%,#B3262E)}
+.lcard .lc-b{display:block; padding:8px 12px 10px}
+.lcard b{display:block; font-size:14px} .lcard small{font-size:12px; color:var(--muted)}
+.call-cap{margin-top:22px; padding:0 34px; min-height:60px; text-align:center; font-size:16px; line-height:1.45; color:rgba(255,255,255,.92); transition:opacity .3s}
+.call-cap.fade{opacity:0}
+.view.call .call-top{padding-top:70px}
+
+/* ---------- Jejak Bayu (game) ---------- */
+.view.game{background:#0c0a13; color:#ece6f4}
+.view.game .nav{background:#0c0a13; border-color:#221d2e}
+.view.game .nav .mid .nm{color:#ece6f4}
+.gm{flex:1; display:flex; flex-direction:column; min-height:0; user-select:none; -webkit-user-select:none; touch-action:none}
+.gm-stage{position:relative; flex:none; width:100%; overflow:hidden; background:#14101f}
+.gm-stage canvas{display:block; width:100%; height:auto; image-rendering:pixelated; image-rendering:crisp-edges}
+.gm-hud{position:absolute; left:0; right:0; top:0; display:flex; align-items:center; gap:10px; padding:8px 10px; font-weight:700; font-size:14px; text-shadow:0 1px 3px rgba(0,0,0,.6); pointer-events:none}
+.gm-hud .hearts{letter-spacing:2px; color:#ff6b7a}
+.gm-hud .pgs{margin-left:auto; color:#f4eede}
+.gm-hud button{pointer-events:auto; width:30px; height:30px; border-radius:8px; background:rgba(0,0,0,.35); color:#fff; font-size:13px}
+.gm-ov{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px; padding:20px;
+  background:rgba(10,8,18,.78); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px)}
+.gm-ov[hidden]{display:none}
+.gm-ov h2{font-family:"Iowan Old Style",Palatino,Georgia,serif; font-weight:400; font-size:30px; letter-spacing:3px; text-transform:uppercase}
+.gm-ov p{font-family:"Iowan Old Style",Palatino,Georgia,serif; font-size:15px; line-height:1.55; color:#d8d1e6; max-width:290px}
+.gm-ov small{font-size:11px; letter-spacing:3px; color:#e8cf86; font-weight:600; text-transform:uppercase}
+.gm-btn{min-width:200px; padding:12px 18px; border-radius:12px; border:1px solid rgba(232,207,134,.7); background:rgba(232,207,134,.1); color:#fff4d6; font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase}
+.gm-btn.ghost{border-color:rgba(255,255,255,.2); background:none; color:#cfc7dd}
+.gm-help{font-size:13px !important; text-align:left; line-height:1.8 !important}
+.gm-pad{flex:1; min-height:120px; display:flex; align-items:center; gap:14px; padding:14px 20px 34px; background:linear-gradient(#14101f,#0c0a13)}
+.gm-pad button{width:76px; height:76px; border-radius:50%; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); color:#ece6f4; font-size:26px; touch-action:none; -webkit-tap-highlight-color:transparent}
+.gm-pad button.on{background:rgba(232,207,134,.28); border-color:#e8cf86}
+.gm-pad .jump{margin-left:auto; width:92px; height:92px; background:color-mix(in srgb, var(--gc) 45%, transparent); border-color:var(--gc)}
+.gm-end{position:absolute; inset:0; z-index:5; background:radial-gradient(90% 60% at 50% 30%, color-mix(in srgb, var(--gc) 30%, transparent), transparent 70%), #0c0a13;
+  display:flex; flex-direction:column; align-items:center; overflow-y:auto; padding:60px 22px 40px; opacity:0; transition:opacity 1.2s}
+.gm-end.show{opacity:1}
+.gm-end[hidden]{display:none}
+.bk-wrap{perspective:1400px; width:250px; height:340px; position:relative; flex:none; margin-top:10px}
+.bk-cover,.bk-page{position:absolute; inset:0; border-radius:4px 12px 12px 4px}
+.bk-cover{background:var(--gc); transform-origin:left center; transition:transform 1.6s cubic-bezier(.4,.1,.2,1), opacity 1.6s; z-index:2; cursor:pointer;
+  box-shadow:inset 14px 0 0 rgba(0,0,0,.22), inset -2px 0 0 rgba(255,255,255,.1), 0 20px 60px color-mix(in srgb, var(--gc) 55%, transparent);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#fff4d6; font-family:"Iowan Old Style",Palatino,Georgia,serif}
+.bk-cover::before,.bk-cover::after{content:""; position:absolute; left:28px; right:16px; height:2px; background:#e8cf86; opacity:.8}
+.bk-cover::before{top:26px} .bk-cover::after{bottom:26px}
+.bk-cover b{font-size:30px; letter-spacing:6px; font-weight:400; text-transform:uppercase}
+.bk-cover span{font-size:12px; letter-spacing:3px; opacity:.8; text-transform:uppercase}
+.bk-wrap.open .bk-cover{transform:rotateY(-115deg); opacity:0; pointer-events:none}
+.bk-page{background:#f4eede; color:#2a2235; padding:26px 22px; overflow-y:auto; box-shadow:inset 10px 0 18px rgba(0,0,0,.12)}
+.bk-page h3{font-family:"Iowan Old Style",Palatino,Georgia,serif; font-weight:400; font-size:15px; letter-spacing:2px; text-transform:uppercase; text-align:center; color:#6b5a3a; margin-bottom:16px}
+.bk-page .poem{font-family:"Iowan Old Style",Palatino,Georgia,serif; font-style:italic; font-size:15px; line-height:1.7; text-align:center}
+.bk-page .sign{font-size:11.5px; color:#7a6d86; text-align:right; margin-top:14px; font-style:italic}
+.bk-page .para{font-family:"Iowan Old Style",Palatino,Georgia,serif; font-size:14.5px; line-height:1.65; margin-top:12px}
+.gm-stats{font-size:12px; letter-spacing:2px; color:#b9b0c9; margin:20px 0 14px; text-transform:uppercase}
+.gm-end a.gm-btn{display:block; text-align:center; text-decoration:none; margin-bottom:8px}
+.gm-hint{font-size:12px; color:#958ca8; margin-top:12px}
+
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{transition-duration:.01ms !important; animation-duration:.01ms !important} }
 </style>
 </head>
@@ -570,6 +684,7 @@ button:focus-visible{outline:2px solid #7A86C8; outline-offset:2px; border-radiu
   <button class="homebar-hit" id="homebar" aria-label="Home"></button>
 </div>
 
+<div class="ob" id="ob" hidden><div class="ob-dust"></div><section class="ob-scr" id="obDisc" hidden></section><section class="ob-scr" id="obSel" hidden></section><section class="ob-scr" id="obIntro" hidden></section></div>
 <script>
 /* =====================================================================
    EDIT YOUR STORY HERE (Atul's phone)
@@ -658,7 +773,23 @@ const CHATS = [
       {"f": "harun", "t": "dia dengar."},
       {"f": "nuha", "t": "ok jangan buat aku nangis sebelum training esok"},
       {"f": "jebat", "t": "Sabtu. Pukul 8. Jangan lambat."},
-    ]
+    ],
+    // AUTO-REPLIES: when the reader types a message in this chat
+    auto: {
+      "keys": [   // if the message contains one of these words, send this reply
+        {"keys": ["sabtu", "dinner", "makan", "lapar"], "say": [{"f": ["nuha", "bulan"], "t": "SABTU!! aku dah lapar dari sekarang"}, {"f": ["anggun", "harun"], "t": "Jangan lambat semua."}]},
+        {"keys": ["bayu", "pustaka", "mimpi", "pondok"], "say": [{"f": ["anggun", "harun"], "t": "Kita semua masih ingat, kan?"}, {"f": ["atul", "bulan"], "t": "🍃"}]},
+        {"keys": ["rindu", "sayang"], "say": [{"f": ["bulan", "nuha"], "t": "aku pun rindu korang 🥹"}]},
+        {"keys": ["tolong", "help", "takut"], "say": [{"f": ["harun", "jebat"], "t": "kenapa? kau kat mana?"}]},
+        {"keys": ["au", "cerita lagi", "nak tahu"], "say": [{"f": ["anggun", "jebat"], "t": "Ada orang tulis kisah kita. Nak baca?", "link": {"url": "", "title": "Baca AU penuh", "text": "Pustaka Seri Bayu · AU", "badge": "AU"}}]},
+      ],
+      "fallback": [   // otherwise, these replies in order, one per message
+        [{"f": ["bulan", "nuha"], "t": "hahaha apa ni"}],
+        [{"f": ["harun", "anggun"], "t": "kau okay ke?"}],
+        [{"f": ["nuha", "bulan"], "t": "wait. ni bukan cara kau menaip."}, {"f": ["atul", "anggun"], "t": "siapa ni?"}],
+        [{"f": ["anggun", "harun"], "t": "Kalau awak bukan dia… tolong pulangkan telefon tu."}],
+      ]
+    }
   },
   {
     id: "dm-nuha", name: "Nuha", with: "nuha",
@@ -677,7 +808,19 @@ const CHATS = [
       {"f": "atul", "t": "belum."},
       {"f": "nuha", "t": "ok. esok lari lagi. aku tunggu depan rumah kau."},
       {"f": "atul", "t": "terima kasih nuha"},
-    ]
+    ],
+    // AUTO-REPLIES: when the reader types a message in this chat
+    auto: {
+      "keys": [   // if the message contains one of these words, send this reply
+        {"keys": ["lari", "run"], "say": [{"t": "JOM. 6 pagi depan rumah kau"}]},
+        {"keys": ["ayah", "surat"], "say": [{"t": "aku ada kalau kau nak cerita"}]},
+      ],
+      "fallback": [   // otherwise, these replies in order, one per message
+        [{"t": "eh atul mesej dulu?? 😳"}],
+        [{"t": "atul... kau okay?"}],
+        [{"t": "wait. atul tak pernah taip banyak macam ni. siapa ni?"}],
+      ]
+    }
   },
   {
     id: "dm-bulan", name: "Bulan", with: "bulan",
@@ -691,7 +834,18 @@ const CHATS = [
       {"f": "atul", "t": "aku pun."},
       {"f": "atul", "t": "tidur bulan. esok tolong tok kat gerai."},
       {"f": "bulan", "t": "ok 🌙"},
-    ]
+    ],
+    // AUTO-REPLIES: when the reader types a message in this chat
+    auto: {
+      "keys": [   // if the message contains one of these words, send this reply
+        {"keys": ["tidur", "mimpi"], "say": [{"t": "aku pun tak boleh tidur 🌙"}]},
+      ],
+      "fallback": [   // otherwise, these replies in order, one per message
+        [{"t": "kak atul!!"}],
+        [{"t": "kak atul cakap banyak harini 😳"}],
+        [{"t": "kak... ni betul ke kak atul?"}],
+      ]
+    }
   }
 ];
 
@@ -720,11 +874,84 @@ const LOCK_NOTIF = {"chat": "dm-nuha", "from": "nuha", "text": "ok. esok lari la
    Shared by all six phones. "by" = who posted, "likes" = who liked it
    (if this phone's owner is in the list, the heart starts red),
    "extra" = how many other people liked it, "img" = a picture path.  */
+/* ---------- GAME: JEJAK BAYU ----------
+   title  = the game's name (also the app name on the home screen)
+   book   = the book the player wins at the end
+   story  = what's written inside the book: "lines" (a poem), "sign", and "paras" (paragraphs)
+   link   = optional button under the book, e.g. to the full story online */
+const GAME = {
+ "title": "Jejak Bayu",
+ "kicker": "Permainan",
+ "intro": "Halaman naskhah Lembayung bertaburan di hutan malam. Kumpulkan sebanyak mungkin, dan cari jalan pulang ke pustaka.",
+ "endKicker": "Anda menemui pustaka",
+ "bookKicker": "Naskhah",
+ "book": "Lembayung",
+ "story": {
+  "title": "Cebisan Diari Seri Bayu",
+  "lines": [
+   "Atul, anak kepada bekas pengunjungku,",
+   "Bakal aku lihat sedalamnya tentang apa hajatmu,",
+   "Akan kupastikan takdirmu tidak merah seperti naskhahmu,",
+   "Resah kelak nasib yang tertulis menjadi seperti penjagamu."
+  ],
+  "sign": "SB; Malam keseratus enam puluh sebelum dia hadir membakar.",
+  "paras": []
+ },
+ "link": {
+  "url": "",
+  "label": "Baca kisah penuh"
+ }
+};
+
+/* ---------- OPENING SCREENS ----------
+   The spoiler warning, then this character's intro.
+   Change the words inside the quotes. Keep the spoiler warning the same in all six files. */
+const ONBOARD = {
+ "disclaimer": {
+  "kicker": "Sebelum anda meneruskan…",
+  "title": "Amaran Spoiler",
+  "paras": [
+   "Kisah yang bakal anda terokai ini berlaku sepuluh (10) tahun selepas peristiwa dalam novel Pustaka Seri Bayu.",
+   "Phone AU ini mengandungi maklumat, perbualan dan kisah yang mungkin mendedahkan perkara penting daripada novel asal.",
+   "Bagi mendapatkan pengalaman yang lebih bermakna, anda disarankan untuk membaca Pustaka Seri Bayu terlebih dahulu sebelum meneruskan penerokaan ini."
+  ],
+  "choice": "Namun, pilihan tetap di tangan anda.",
+  "button": "Ya, saya ingin meneruskan",
+  "fine": "Dengan meneruskan, anda memahami bahawa kandungan ini mengandungi spoiler daripada novel asal."
+ },
+ "select": null,
+ "confirm": {
+  "kicker": "Pengesahan Akses",
+  "question": "Anda pasti ingin meneruskan?",
+  "yes": "Ya, saya ingin meneroka telefon ini",
+  "back": ""
+ },
+ "phones": [
+  {
+   "key": "atul",
+   "num": "04",
+   "name": "Atul",
+   "book": "Lembayung",
+   "color": "#8C97D4",
+   "title": "Telefon milik Atul",
+   "paras": [
+    "Telefon yang berada dalam genggaman anda ini milik Atul.",
+    "Setiap orang mempunyai kisah yang tidak diceritakan kepada sesiapa. Mungkin, sebahagian daripadanya tersimpan di dalam telefon ini."
+   ],
+   "question": "Adakah anda ingin membuka lembaran kehidupannya yang seterusnya?",
+   "link": "../atul-phone/"
+  }
+ ]
+};
+
 /* ---------- PHONE APP ----------
    favorites = people on the Favorites tab
    recents   = call history, newest first. type: "in", "out" or "missed"
    voicemails: "text" is what the caller says (shown as a transcript).
-   Add "audio": "pics/voicemail.mp3" to play a real recording. */
+   Add "audio": "voice/voicemail.m4a" to play a real recording.
+   answers   = what each person says when the reader calls them.
+               Put a voice note in "audio" (e.g. "voice/harun.m4a"). "text" shows as subtitles.
+               Anyone not listed here never picks up ("No Answer"). */
 const CALLS = {
  "favorites": [
   "nuha",
@@ -759,7 +986,29 @@ const CALLS = {
    "dur": "0:27",
    "text": "Atul... ni Ayah. Ayah ada lima minit je. Ayah tahu Atul belum balas surat Ayah. Tak apa. Ayah tunggu."
   }
- ]
+ ],
+ "answers": {
+  "nuha": {
+   "text": "Atul! Esok lari kan? Aku tunggu depan rumah kau.",
+   "audio": ""
+  },
+  "bulan": {
+   "text": "Kak Atul! Aku tak boleh tidur lagi…",
+   "audio": ""
+  },
+  "anggun": {
+   "text": "Atul. Tak apa kalau tak nak cakap. Kakak dengar je.",
+   "audio": ""
+  },
+  "jebat": {
+   "text": "Atul. Kau okay? Ketuk telefon dua kali kalau okay.",
+   "audio": ""
+  },
+  "harun": {
+   "text": "Atul? Aku dengar. Ambil masa kau.",
+   "audio": ""
+  }
+ }
 };
 
 const INSTA_NAME = "Instagram";
@@ -793,7 +1042,39 @@ const INSTA = {
       }
      ]
     }
-   ]
+   ],
+   "auto": {
+    "keys": [
+     {
+      "keys": [
+       "kelas",
+       "mengaji"
+      ],
+      "say": [
+       {
+        "t": "Kelas dewasa Isnin & Rabu, lepas Isyak 🤍"
+       }
+      ]
+     }
+    ],
+    "fallback": [
+     [
+      {
+       "t": "Terima kasih 🤍"
+      }
+     ],
+     [
+      {
+       "t": "Nanti saya balas ya."
+      }
+     ],
+     [
+      {
+       "t": "Akaun ni… betul ke awak?"
+      }
+     ]
+    ]
+   }
   },
   "jebat": {
    "handle": "jebat.fateh",
@@ -814,7 +1095,39 @@ const INSTA = {
       }
      ]
     }
-   ]
+   ],
+   "auto": {
+    "keys": [
+     {
+      "keys": [
+       "buku",
+       "baca"
+      ],
+      "say": [
+       {
+        "t": "Currently: three. Don't ask."
+       }
+      ]
+     }
+    ],
+    "fallback": [
+     [
+      {
+       "t": "Seen."
+      }
+     ],
+     [
+      {
+       "t": "Ok."
+      }
+     ],
+     [
+      {
+       "t": "Who is this?"
+      }
+     ]
+    ]
+   }
   },
   "harun": {
    "handle": "harun.nila",
@@ -835,7 +1148,38 @@ const INSTA = {
       }
      ]
     }
-   ]
+   ],
+   "auto": {
+    "keys": [
+     {
+      "keys": [
+       "kereta"
+      ],
+      "say": [
+       {
+        "t": "kelabu. tapi aku punya."
+       }
+      ]
+     }
+    ],
+    "fallback": [
+     [
+      {
+       "t": "ok"
+      }
+     ],
+     [
+      {
+       "t": "👍"
+      }
+     ],
+     [
+      {
+       "t": "siapa ni"
+      }
+     ]
+    ]
+   }
   },
   "nuha": {
    "handle": "nuha.lari",
@@ -865,7 +1209,40 @@ const INSTA = {
       }
      ]
     }
-   ]
+   ],
+   "auto": {
+    "keys": [
+     {
+      "keys": [
+       "lari",
+       "run",
+       "training"
+      ],
+      "say": [
+       {
+        "t": "6 pagi. jangan lambat 🏃‍♀️"
+       }
+      ]
+     }
+    ],
+    "fallback": [
+     [
+      {
+       "t": "HAHAHA"
+      }
+     ],
+     [
+      {
+       "t": "jom lari esok"
+      }
+     ],
+     [
+      {
+       "t": "wait siapa ni sebenarnya 👀"
+      }
+     ]
+    ]
+   }
   },
   "atul": {
    "handle": "lembayung.atul",
@@ -886,7 +1263,26 @@ const INSTA = {
       }
      ]
     }
-   ]
+   ],
+   "auto": {
+    "fallback": [
+     [
+      {
+       "t": "🍃"
+      }
+     ],
+     [
+      {
+       "t": "."
+      }
+     ],
+     [
+      {
+       "t": "?"
+      }
+     ]
+    ]
+   }
   },
   "bulan": {
    "handle": "bulan.satetok",
@@ -916,7 +1312,40 @@ const INSTA = {
       }
      ]
     }
-   ]
+   ],
+   "auto": {
+    "keys": [
+     {
+      "keys": [
+       "sate",
+       "gerai",
+       "ikan"
+      ],
+      "say": [
+       {
+        "t": "datang gerai! RM1 secucuk 🐟"
+       }
+      ]
+     }
+    ],
+    "fallback": [
+     [
+      {
+       "t": "hehe 🌙"
+      }
+     ],
+     [
+      {
+       "t": "datang gerai!"
+      }
+     ],
+     [
+      {
+       "t": "eh siapa ni? 👀"
+      }
+     ]
+    ]
+   }
   }
  },
  "stories": {
@@ -1635,6 +2064,7 @@ const ICONS = {
   telefon: { label:"Phone", bg:"linear-gradient(#6ee36e,#2fbf3f)", svg:`<svg width="30" height="30" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>` },
   kamera: { label:"Camera", bg:"linear-gradient(#d9d9de,#a5a5ad)", svg:`<svg width="34" height="34" viewBox="0 0 24 24"><path fill="#333" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9Z"/><circle cx="12" cy="13" r="4.2" fill="#d9d9de"/><circle cx="12" cy="13" r="2.6" fill="#333"/></svg>` },
   lensa: { label: INSTA_NAME, bg: bookGradient(P(OWNER).color), svg:`<svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="19" cy="19" r="12"/><path d="M22.5 12.5a7 7 0 1 0 3 9.5 5.5 5.5 0 1 1-3-9.5z" fill="#fff" stroke="none"/></svg>` },
+  game: { label: GAME.title, bg:"linear-gradient(160deg,#1b1530,#3a2a4a)", svg:`<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="33" cy="11" r="4" fill="#fff6dc"/><path d="M6 15c6-2 11-1 16 2v20c-5-3-10-4-16-2z" fill="#f4eede"/><path d="M38 15c-6-2-11-1-16 2v20c5-3 10-4 16-2z" fill="#e8dcc0"/><path d="M22 17v20" stroke="#e8cf86" stroke-width="1.6"/><path d="M10 21h8M10 25h8M26 21h8M26 25h8" stroke="#b9a98a" stroke-width="1.2"/></svg>` },
   muzik: { label:"Music", bg:"linear-gradient(#ff6b7d,#f2364f)", svg:`<svg width="30" height="30" viewBox="0 0 24 24"><path fill="#fff" d="M9 17.5V6l11-2v11.5a2.5 2.5 0 1 1-2-2.45V7.6l-7 1.3v8.6a2.5 2.5 0 1 1-2-2.45Z"/></svg>` }
 };
 function appBtn(key){
@@ -1643,7 +2073,7 @@ function appBtn(key){
 }
 $("#home").innerHTML = `<div class="grid">
   <div class="widget"><div class="q">${esc(HOME_QUOTE.text)}</div><div class="src">${esc(HOME_QUOTE.src)}</div></div>
-  ${["galeri","nota","kalendar","lensa"].map(appBtn).join("")}
+  ${["galeri","nota","kalendar","lensa","game"].map(appBtn).join("")}
 </div>
 <div class="home-mini" data-mini hidden></div>
 <button class="lock-btn" id="lockBtn" aria-label="Lock phone"><svg width="13" height="16" viewBox="0 0 13 16"><rect x="1" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M3.5 7V4.8a3 3 0 0 1 6 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Lock</button>
@@ -1693,6 +2123,7 @@ function openApp(key){
   if (key === "lensa") return openLensa();
   if (key === "muzik") return openMusic();
   if (key === "telefon") return openPhone();
+  if (key === "game") return openGame();
   toast("Nothing here yet.");
 }
 
@@ -1703,7 +2134,7 @@ function lastText(c){
 function lastDay(c){ const m = [...c.messages].reverse().find(x => x.d); return m ? m.d.replace(/\s+\d{1,2}:\d{2}.*$/,"") : ""; }
 
 function openMessages(){
-  const rows = CHATS.map(c => `<button class="row-item" data-chat="${c.id}">${chatAvatar(c,52)}
+  const rows = CHATS.map(fullChat).map(c => `<button class="row-item" data-chat="${c.id}">${chatAvatar(c,52)}
     <span class="body"><span class="top"><b>${esc(c.name)}</b><span class="tm">${esc(lastDay(c))}</span></span><p>${esc(lastText(c))}</p></span></button>`).join("");
   push(`${topNav()}<div class="scroll"><div class="big-title">Messages</div>${rows}</div>`, {
     after: v => v.querySelectorAll("[data-chat]").forEach(b => b.onclick = () => openChat(b.dataset.chat))
@@ -1733,6 +2164,7 @@ function messagesHTML(c){
       const style = mine && !emoji ? `background:${me.color};color:${me.ink}` : "";
       html += `<div class="bubble${emoji?" emoji":""}" style="${style}">${esc(m.t)}</div>`;
     }
+    if (m.link && m.link.url) html += linkCard(m.link);
     html += `</div></div>`;
     if (m.s) html += `<div class="receipt">${esc(m.s)}</div>`;
     prev = m.f;
@@ -1740,12 +2172,13 @@ function messagesHTML(c){
   return html;
 }
 function openChat(id){
-  const c = CHATS.find(x => x.id === id);
+  const c = fullChat(CHATS.find(x => x.id === id));
   const sub = c.group ? `${c.members.length} people` : "";
   push(`<div class="nav">${backBtn("Messages")}<div class="mid">${chatAvatar(c,c.group?30:34)}<span class="nm">${esc(c.name)}</span>${sub?`<span class="sub">${sub}</span>`:""}</div></div>
     <div class="scroll"><div class="chat">${messagesHTML(c)}</div></div>
-    <div class="composer"><span class="plus">+</span><span class="field">iMessage</span></div>`, {
+    <div class="composer"><span class="plus">+</span><input class="mfield" type="text" maxlength="500" placeholder="iMessage" aria-label="Message"><button class="msend" data-act="msend" aria-label="Send">↑</button></div>`, {
     after: v => {
+      v._chat = id;
       const s = v.querySelector(".scroll"); requestAnimationFrame(() => s.scrollTop = s.scrollHeight);
     }
   });
@@ -2324,6 +2757,7 @@ phone.addEventListener("click", e => {
         if (x === "act") openActivity();
         if (x === "reset" && confirm("Erase all the likes, comments, posts and messages you added on this phone?")){ store.reset(); refreshIG(); refreshGalleries(); toast("Phone reset"); } }); break; }
     case "noop": break;
+    case "msend": sendText(v); break;
 
     case "song": playSong(+id); break;
     case "playall": { const p = playable(); if (p.length) playSong(p[0]); else toast("Add YouTube links in the file first."); break; }
@@ -2340,6 +2774,7 @@ phone.addEventListener("keydown", e => {
   const v = e.target.closest(".view"); if (!v) return;
   if (e.target.closest(".cbox")){ e.preventDefault(); sendComment(v, v._post); }
   if (e.target.closest(".dmbox")){ e.preventDefault(); sendDM(v, v._dm); }
+  if (e.target.closest(".composer") && v._chat){ e.preventDefault(); sendText(v); }
 });
 
 
@@ -2450,18 +2885,27 @@ function openContact(k){
 }
 function startCall(who, video){
   const label = who && PEOPLE[who] ? telName(who) : (who || "Unknown");
-  push(`<div class="call-top">${who && PEOPLE[who] ? avatar(who, 96) : '<span class="av" style="width:96px;height:96px;background:#6b6578;color:#fff;font-size:40px">#</span>'}<h3>${esc(label)}</h3><p class="call-st">${video ? "FaceTime Video…" : "calling mobile…"}</p></div>
+  const ans = who ? (CALLS.answers || {})[who] : null;
+  // get the voice note ready while we still have the reader's tap (phones block sound otherwise)
+  let audio = null;
+  if (ans && ans.audio){ audio = new Audio(encodeURI(ans.audio)); audio.preload = "auto"; audio.muted = true;
+    audio.play().then(() => { audio.pause(); audio.currentTime = 0; audio.muted = false; }).catch(() => { audio.muted = false; }); }
+  const stopRing = ringback();
+  push(`<div class="call-top">${who && PEOPLE[who] ? avatar(who, 96) : '<span class="av" style="width:96px;height:96px;background:#6b6578;color:#fff;font-size:40px">#</span>'}<h3>${esc(label)}</h3><p class="call-st">${video ? "FaceTime Video…" : "calling mobile…"}</p><div class="call-cap"></div></div>
     <div class="call-grid">
-      <button data-act="ctog"><span>${ti("mute")}</span>mute</button><button data-act="ckp"><span>${ti("grid9")}</span>keypad</button><button data-act="ctog"><span>${ti("speaker")}</span>audio</button>
+      <button data-act="ctog"><span>${ti("mute")}</span>mute</button><button data-act="ckp"><span>${ti("grid9")}</span>keypad</button><button data-act="cspk"><span>${ti("speaker")}</span>speaker</button>
       <button data-act="cnote" data-id="Add call"><span>${ti("add")}</span>add call</button><button data-act="ctog"><span>${ti("video")}</span>FaceTime</button><button data-act="cnote" data-id="Contacts"><span>${ti("person")}</span>contacts</button></div>
     <div class="call-kp">${[1,2,3,4,5,6,7,8,9,"*",0,"#"].map(n => `<button data-act="ctone">${n}</button>`).join("")}</div>
     <button class="endbtn" data-act="endcall" aria-label="End call">${ti("call")}</button>`,
     { cls: "call", darkStatus: true, after: v => {
       v.style.display = "flex"; v.style.flexDirection = "column";
+      v._audio = audio; v._stopRing = stopRing;
       const st = v.querySelector(".call-st");
       v._t1 = setTimeout(() => { st.textContent = "ringing…"; }, 2500);
-      v._t2 = setTimeout(() => { st.textContent = "No Answer"; v._t3 = setTimeout(() => { if (topView() === v) goBack(); }, 1600); }, 11000);
-      v._onClose = () => { clearTimeout(v._t1); clearTimeout(v._t2); clearTimeout(v._t3); };
+      if (ans && (ans.audio || ans.text)) v._t2 = setTimeout(() => answerCall(v, ans), 5200 + Math.random() * 2500);
+      else v._t2 = setTimeout(() => { v._stopRing && v._stopRing(); v._stopRing = null; st.textContent = "No Answer"; v._t3 = setTimeout(() => { if (topView() === v) goBack(); }, 1600); }, 11000);
+      v._onClose = () => { [v._t1, v._t2, v._t3, v._t4, v._capT].forEach(clearTimeout); clearInterval(v._clock);
+        v._stopRing && v._stopRing(); if (v._audio){ try { v._audio.pause(); } catch (e) {} } };
     }});
 }
 phone.addEventListener("click", e => {
@@ -2482,6 +2926,7 @@ phone.addEventListener("click", e => {
     case "facetime": startCall(id, true); break;
     case "cmail": toast(`No email saved for ${telName(id)}`); break;
     case "ctog": el.classList.toggle("on"); break;
+    case "cspk": el.classList.toggle("on"); v._loud = el.classList.contains("on"); if (v._audio) v._audio.volume = v._loud ? 1 : .85; break;
     case "ckp": v.classList.add("kpon"); break;
     case "ctone": break;
     case "cnote": toast(`${id} isn’t available during this call`); break;
@@ -2495,10 +2940,453 @@ phone.addEventListener("click", e => { const v = e.target.closest(".view.call.kp
 (() => {
   let sx = null, sy = 0, done = false;
   phone.addEventListener("touchstart", e => { const r = phone.getBoundingClientRect(), t = e.touches[0];
-    sx = (t.clientX - r.left < 24 && stack.length) ? t.clientX : null; sy = t.clientY; done = false; }, { passive: true });
+    sx = (t.clientX - r.left < 24 && stack.length && !topView().classList.contains("game")) ? t.clientX : null; sy = t.clientY; done = false; }, { passive: true });
   phone.addEventListener("touchmove", e => { if (sx === null || done) return; const t = e.touches[0];
     if (t.clientX - sx > 70 && Math.abs(t.clientY - sy) < 60){ done = true; goBack(); } }, { passive: true });
   phone.addEventListener("touchend", () => { sx = null; }, { passive: true });
+})();
+
+
+
+/* ===================== TALK: auto-replies and live calls ===================== */
+// --- messages the reader sends (saved on their device) ---
+const extraMsgs = id => store.get("msgx", {})[id] || [];
+function pushMsg(id, m){
+  const all = store.get("msgx", {}); const cur = all[id] || [];
+  if (!cur.some(x => x.d === "Today")) cur.push({ d: "Today" });
+  cur.push(m); all[id] = cur; store.set("msgx", all); return cur.length - 1;
+}
+function setMsgStatus(id, idx, s){ const all = store.get("msgx", {}); if (all[id] && all[id][idx]){ all[id][idx].s = s; store.set("msgx", all); } }
+const fullChat = c => Object.assign({}, c, { messages: c.messages.concat(extraMsgs(c.id)) });
+
+// --- choose a reply ---
+const linkOk = m => !m.link || (m.link && m.link.url);
+function pickReply(auto, text, key, fallbackFrom){
+  if (!auto) return null;
+  const low = text.toLowerCase();
+  const usable = say => say && say.every(linkOk) ? say : null;
+  for (const r of (auto.keys || [])){ if (r.keys.some(k => low.includes(String(k).toLowerCase())) && usable(r.say)) return r.say; }
+  const fb = (auto.fallback || []).filter(s => usable(s)); if (!fb.length) return null;
+  const st = store.get("autoi", {}); const i = st[key] || 0; st[key] = i + 1; store.set("autoi", st);
+  return fb[i % fb.length];
+}
+const speaker = (f, dflt) => { const list = Array.isArray(f) ? f : [f || dflt]; return list.find(x => x && x !== OWNER) || dflt; };
+
+// --- typing bubble, then the reply ---
+function typingOn(view, who, group){
+  const ch = view && view.querySelector(".chat"); if (!ch) return null;
+  const el = document.createElement("div"); el.className = "msg theirs last gap typing-row";
+  el.innerHTML = (group ? avatar(who, 28) : "") + `<div class="bw">${group ? `<div class="who">${esc(P(who).name)}</div>` : ""}<span class="typing"><i></i><i></i><i></i></span></div>`;
+  ch.appendChild(el); const sc = view.querySelector(".scroll"); sc.scrollTop = sc.scrollHeight; return el;
+}
+function deliver(say, dflt, group, viewsFor, add, done){
+  let i = 0;
+  const next = () => {
+    if (i >= say.length){ done && done(); return; }
+    const m = Object.assign({}, say[i++]); m.f = speaker(m.f, dflt);
+    const wait = 900 + Math.min(2600, (m.t || "").length * 45);
+    const rows = viewsFor().map(v => typingOn(v, m.f, group));
+    setTimeout(() => { rows.forEach(r => r && r.remove()); add(m); setTimeout(next, 500); }, wait);
+  };
+  setTimeout(next, 700);
+}
+
+// --- Messages app ---
+function chatViews(id){ return stack.filter(v => v._chat === id); }
+function renderChatView(v){
+  const c = CHATS.find(x => x.id === v._chat);
+  v.querySelector(".chat").innerHTML = messagesHTML(fullChat(c));
+  const sc = v.querySelector(".scroll"); sc.scrollTop = sc.scrollHeight;
+}
+function sendText(v){
+  const inp = v.querySelector(".mfield"), t = inp.value.trim(); if (!t) return;
+  const c = CHATS.find(x => x.id === v._chat); inp.value = "";
+  const idx = pushMsg(c.id, { f: OWNER, t, s: "Delivered" });
+  chatViews(c.id).forEach(renderChatView);
+  const say = pickReply(c.auto, t, "m-" + c.id);
+  if (!say) return;
+  deliver(say, c.with || (c.members || []).find(k => k !== OWNER), !!c.group, () => chatViews(c.id),
+    m => { setMsgStatus(c.id, idx, "Read"); pushMsg(c.id, { f: m.f, t: m.t, img: m.img, link: m.link }); chatViews(c.id).forEach(renderChatView); });
+}
+
+// --- Instagram DMs ---
+const _sendDM = sendDM;
+sendDM = function(v, k){
+  const inp = v.querySelector(".dmbox input"), t = inp.value.trim(); if (!t) return;
+  _sendDM(v, k);
+  const say = pickReply(IGU(k).auto, t, "ig-" + k); if (!say) return;
+  deliver(say, k, false, () => stack.filter(x => x._dm === k), m => addDM(k, { f: k, t: m.t, img: m.img, link: m.link }));
+};
+
+// --- link cards inside any chat ---
+function linkCard(l){
+  let host = ""; try { host = new URL(l.url).hostname.replace(/^www\./, ""); } catch (e) {}
+  return `<a class="lcard" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="lc-top">${esc(l.badge || "AU")}</span><span class="lc-b"><b>${esc(l.title || "Baca AU penuh")}</b><small>${esc(l.text || host)}</small></span></a>`;
+}
+
+// --- live calls: ringback, then the character's voice ---
+function ringback(){
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; const ac = new AC(); const g = ac.createGain(); g.gain.value = 0; g.connect(ac.destination);
+    const o = ac.createOscillator(); o.frequency.value = 425; o.connect(g); o.start(); const t0 = ac.currentTime + .05;
+    for (let c = 0; c < 10; c++){ const b = t0 + c * 3; g.gain.setValueAtTime(.05, b); g.gain.setValueAtTime(0, b + .4); g.gain.setValueAtTime(.05, b + .6); g.gain.setValueAtTime(0, b + 1); }
+    return () => { try { o.stop(); ac.close(); } catch (e) {} };
+  } catch (e) { return () => {}; }
+}
+function answerCall(v, ans){
+  const st = v.querySelector(".call-st"), cap = v.querySelector(".call-cap");
+  v._stopRing && v._stopRing(); v._stopRing = null;
+  let secs = 0; st.textContent = "0:00";
+  v._clock = setInterval(() => { secs++; st.textContent = mmss(secs); }, 1000);
+  const lines = String(ans.text || "").split(/(?<=[.!?…])\s+/).filter(Boolean);
+  const showLines = total => { if (!lines.length) return; const per = total / lines.length; let i = 0;
+    const step = () => { if (i >= lines.length) return; cap.classList.add("fade");
+      setTimeout(() => { cap.textContent = lines[i++]; cap.classList.remove("fade"); v._capT = setTimeout(step, per * 1000); }, 250); };
+    step(); };
+  const finish = () => { clearInterval(v._clock); clearTimeout(v._capT); st.textContent = "Call Ended"; v._t3 = setTimeout(() => { if (topView() === v) goBack(); }, 1500); };
+  if (v._audio){
+    const a = v._audio; a.currentTime = 0; a.volume = v._loud ? 1 : .85;
+    a.play().then(() => showLines(isFinite(a.duration) && a.duration ? a.duration : 6)).catch(() => { showLines(Math.max(4, lines.join(" ").split(" ").length * .45)); v._t4 = setTimeout(finish, Math.max(4, lines.join(" ").split(" ").length * .45) * 1000 + 600); });
+    a.onended = finish;
+  } else {
+    const dur = Math.max(4, String(ans.text || "").split(/\s+/).length * .45);
+    showLines(dur); v._t4 = setTimeout(finish, dur * 1000 + 600);
+  }
+}
+
+
+/* ===================== JEJAK BAYU (in-phone game) ===================== */
+function openGame(){
+  const me = P(OWNER), GC = me.color;
+  const VW = 192, VH = 208, T = 16, CAMY = 48;
+  push(`<div class="nav">${backBtn("Home")}<div class="mid"><span class="nm"><b>${esc(GAME.title)}</b></span></div></div>
+    <div class="gm" style="--gc:${GC}">
+      <div class="gm-stage"><canvas width="${VW}" height="${VH}"></canvas>
+        <div class="gm-hud"><span class="hearts"></span><span class="pgs"></span><button data-g="sound" aria-label="Sound">♪</button><button data-g="pause" aria-label="Pause">❚❚</button></div>
+        <div class="gm-ov" data-ov></div></div>
+      <div class="gm-pad"><button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button><button class="jump" data-k="jump" aria-label="Jump">⤒</button></div>
+      <div class="gm-end" hidden></div>
+    </div>`, { cls: "game", darkStatus: true, after: v => startGame(v) });
+
+  function startGame(v){
+    const cv = v.querySelector("canvas"), cx = cv.getContext("2d"); cx.imageSmoothingEnabled = false;
+    const ov = v.querySelector("[data-ov]"), hud = v.querySelector(".gm-hud"), endEl = v.querySelector(".gm-end");
+    const save = () => store.get("game", {}); const setSave = o => store.set("game", Object.assign(save(), o));
+
+    /* ---------- the level ---------- */
+    const W = 172, H = 16; const g = [...Array(H)].map(() => Array(W).fill(0));
+    const fill = (x0, x1, y0, y1, t) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) g[y][x] = t; };
+    const ground = (x0, x1, top = 13) => fill(x0, x1, top, H - 1, 1);
+    const pages = [], foes = [], candles = [], movers = [];
+    const pg = (x, y) => pages.push({ x: x * T + 4, y: y * T + 3, w: 8, h: 10, got: false });
+    const foe = x => foes.push({ x: x * T, y: 12 * T - 12, w: 14, h: 12, vx: -.45, vy: 0, alive: true, dead: 0 });
+    const candle = (x, y = 12) => candles.push({ x: x * T + 4, y: y * T, w: 8, h: 16, lit: false });
+    const mover = (x0, x1, y) => movers.push({ x: x0 * T, y: y * T, w: 48, h: 8, a: x0 * T, b: x1 * T - 48, s: .6, dx: 0 });
+    ground(0, 24); pg(6, 11); pg(8, 11); pg(10, 11); candle(2);
+    ground(28, 45); fill(32, 32, 12, 12, 3); fill(34, 34, 11, 12, 3); fill(36, 36, 10, 12, 3); pg(36, 8); pg(34, 9); foe(41);
+    fill(47, 49, 10, 10, 2); pg(48, 8);
+    ground(51, 70); fill(56, 57, 12, 12, 4); fill(55, 58, 10, 10, 2); pg(56, 8); pg(57, 8); foe(62); foe(66); candle(68);
+    mover(71, 79, 11); pg(75, 9);
+    ground(79, 100); fill(81, 82, 10, 10, 2); fill(84, 85, 9, 12, 3); pg(84, 7); pg(85, 7); foe(90); fill(93, 94, 12, 12, 4); candle(97);
+    ground(105, 108); pg(106, 11);
+    mover(108, 114, 10);
+    ground(113, 140); fill(116, 117, 11, 11, 2); fill(119, 120, 9, 9, 2); fill(122, 123, 7, 7, 2); pg(122, 5); pg(123, 5);
+    fill(125, 127, 12, 12, 4); fill(129, 132, 9, 9, 2); pg(130, 7); foe(133); foe(137); candle(138);
+    fill(142, 144, 10, 10, 2); pg(143, 8);
+    ground(146, W - 1); pg(150, 11); pg(152, 11); foe(155);
+    const door = { x: 162 * T, y: 10 * T, w: 2 * T, h: 3 * T };
+    const solid = (tx, ty) => { if (tx < 0 || tx >= W) return true; if (ty < 0 || ty >= H) return false; const t = g[ty][tx]; return t === 1 || t === 2 || t === 3; };
+
+    /* ---------- background ---------- */
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const stars = [...Array(60)].map(() => ({ x: rnd() * 600, y: rnd() * 150, s: rnd() < .2 ? 2 : 1 }));
+    const hills = [...Array(400)].map((_, i) => 104 + Math.sin(i * .05) * 12 + Math.sin(i * .013) * 18);
+    const trees = [...Array(90)].map(() => ({ x: rnd() * 1400, h: 40 + rnd() * 50, w: 14 + rnd() * 12 }));
+    const hash = (x, y) => ((x * 73856093) ^ (y * 19349663)) >>> 0;
+    const BOOKS = ["#6B3A7D", "#C9A13B", "#24306E", "#B3262E", "#8C97D4", "#3a3646"];
+
+    /* ---------- sound ---------- */
+    let ac = null, muted = !!save().muted;
+    const beep = (f, d, type = "square", vol = .05, f2) => {
+      if (muted) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, ac.currentTime);
+        if (f2) o.frequency.exponentialRampToValueAtTime(f2, ac.currentTime + d);
+        gn.gain.setValueAtTime(vol, ac.currentTime); gn.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d);
+        o.connect(gn); gn.connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch (e) {} };
+    const sfx = { jump: () => beep(330, .14, "square", .04, 620), page: () => { beep(880, .08, "triangle", .06); setTimeout(() => beep(1320, .12, "triangle", .05), 70); },
+      stomp: () => beep(220, .12, "square", .05, 90), hurt: () => beep(160, .3, "sawtooth", .05, 60), candle: () => beep(520, .25, "sine", .06, 780),
+      win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .28, "triangle", .06), i * 160)) };
+
+    /* ---------- state ---------- */
+    const keys = { left: false, right: false, jump: false };
+    let pl, cam = 0, hearts = 3, got = 0, frames = 0, check = { x: 2 * T, y: 11 * T }, state = "title", jumpBuf = 0, coyote = 0, parts = [];
+    const total = pages.length;
+    function resetLevel(){
+      pages.forEach(p => p.got = false); candles.forEach(c => c.lit = false);
+      foes.forEach((f, i) => Object.assign(f, { alive: true, dead: 0, vx: -.45, vy: 0, x: f.x0 ?? (f.x0 = f.x), y: 12 * T - 12 }));
+      hearts = 3; got = 0; frames = 0; check = { x: 2 * T, y: 11 * T }; spawn(); }
+    function spawn(){ pl = { x: check.x, y: check.y - 4, w: 10, h: 16, vx: 0, vy: 0, ground: false, face: 1, inv: 0, plat: null, step: 0 }; cam = Math.max(0, pl.x - VW * .4); }
+    foes.forEach(f => f.x0 = f.x);
+
+    function moveX(o, dx){
+      o.x += dx; const top = Math.floor(o.y / T), bot = Math.floor((o.y + o.h - .01) / T);
+      if (dx > 0){ const tx = Math.floor((o.x + o.w) / T); for (let ty = top; ty <= bot; ty++) if (solid(tx, ty)){ o.x = tx * T - o.w; o.vx = 0; return true; } }
+      if (dx < 0){ const tx = Math.floor(o.x / T); for (let ty = top; ty <= bot; ty++) if (solid(tx, ty)){ o.x = (tx + 1) * T; o.vx = 0; return true; } }
+      return false;
+    }
+    function moveY(o, dy){
+      o.y += dy; o.ground = false; const l = Math.floor(o.x / T), r = Math.floor((o.x + o.w - .01) / T);
+      if (dy > 0){ const ty = Math.floor((o.y + o.h) / T); for (let tx = l; tx <= r; tx++) if (solid(tx, ty)){ o.y = ty * T - o.h; o.vy = 0; o.ground = true; return; } }
+      if (dy < 0){ const ty = Math.floor(o.y / T); for (let tx = l; tx <= r; tx++) if (solid(tx, ty)){ o.y = (ty + 1) * T; o.vy = 0; return; } }
+    }
+    const hit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    const burst = (x, y, c, n = 8) => { for (let i = 0; i < n; i++) parts.push({ x, y, vx: (Math.random() - .5) * 2.4, vy: -Math.random() * 2.2, life: 30 + Math.random() * 20, c }); };
+
+    function hurt(dir){
+      if (pl.inv > 0) return; hearts--; sfx.hurt(); pl.inv = 90; pl.vy = -3.2; pl.vx = (dir || -pl.face) * 2.2;
+      if (hearts <= 0) setTimeout(() => show("over"), 400);
+    }
+
+    /* ---------- update ---------- */
+    function update(){
+      frames++;
+      movers.forEach(m => { const nx = m.x + m.s; if (nx < m.a || nx > m.b) m.s *= -1; m.dx = m.s; m.x += m.s; });
+      // input
+      const acc = pl.ground ? .32 : .22, max = 1.9;
+      if (keys.left){ pl.vx = Math.max(-max, pl.vx - acc); pl.face = -1; }
+      else if (keys.right){ pl.vx = Math.min(max, pl.vx + acc); pl.face = 1; }
+      else pl.vx *= pl.ground ? .72 : .92;
+      if (Math.abs(pl.vx) < .05) pl.vx = 0;
+      coyote = pl.ground ? 7 : Math.max(0, coyote - 1); jumpBuf = Math.max(0, jumpBuf - 1);
+      if (jumpBuf && coyote){ pl.vy = -6.1; jumpBuf = 0; coyote = 0; pl.plat = null; sfx.jump(); burst(pl.x + 5, pl.y + 16, "#b9b0c9", 4); }
+      pl.vy = Math.min(7, pl.vy + .34);
+      if (pl.plat){ moveX(pl, pl.plat.dx); }
+      moveX(pl, pl.vx);
+      const prevBottom = pl.y + pl.h; moveY(pl, pl.vy); pl.plat = null;
+      movers.forEach(m => { if (pl.vy >= 0 && prevBottom <= m.y + 1 && pl.y + pl.h >= m.y && pl.x + pl.w > m.x && pl.x < m.x + m.w){ pl.y = m.y - pl.h; pl.vy = 0; pl.ground = true; pl.plat = m; } });
+      if (pl.ground && Math.abs(pl.vx) > .2) pl.step += Math.abs(pl.vx) * .18;
+      if (pl.inv > 0) pl.inv--;
+      // thorns
+      const l = Math.floor(pl.x / T), r = Math.floor((pl.x + pl.w - .01) / T), by = Math.floor((pl.y + pl.h - 2) / T);
+      for (let tx = l; tx <= r; tx++) if (by >= 0 && by < H && g[by][tx] === 4 && pl.y + pl.h > by * T + 8) hurt();
+      // falling
+      if (pl.y > H * T + 30){ hearts--; sfx.hurt(); if (hearts <= 0){ show("over"); return; } spawn(); pl.inv = 60; }
+      // foes
+      foes.forEach(f => {
+        if (!f.alive){ f.dead++; return; }
+        f.vy = Math.min(6, f.vy + .3); moveY(f, f.vy);
+        if (moveX(f, f.vx)) f.vx *= -1;
+        const ahead = f.vx > 0 ? f.x + f.w + 1 : f.x - 1; if (f.ground && !solid(Math.floor(ahead / T), Math.floor((f.y + f.h + 2) / T))) f.vx *= -1;
+        if (hit(pl, f)){
+          if (pl.vy > .5 && pl.y + pl.h - f.y < 9){ f.alive = false; pl.vy = -4.4; sfx.stomp(); burst(f.x + 7, f.y + 6, "#6b4d8a", 10); }
+          else hurt(pl.x < f.x ? -1 : 1);
+        }
+      });
+      pages.forEach(p => { if (!p.got && hit(pl, p)){ p.got = true; got++; sfx.page(); burst(p.x + 4, p.y + 5, "#fff4d6", 10); } });
+      candles.forEach(c => { if (!c.lit && hit(pl, c)){ c.lit = true; check = { x: c.x - 2, y: c.y }; sfx.candle(); burst(c.x + 4, c.y, "#e8cf86", 12); } });
+      if (hit(pl, door)) win();
+      parts = parts.filter(p => (p.x += p.vx, p.y += p.vy, p.vy += .12, --p.life > 0));
+      cam += (Math.max(0, Math.min(W * T - VW, pl.x - VW * .4)) - cam) * .12;
+    }
+
+    /* ---------- drawing ---------- */
+    const R = (x, y, w, h, c) => { cx.fillStyle = c; cx.fillRect(Math.round(x), Math.round(y), w, h); };
+    function draw(){
+      const sky = cx.createLinearGradient(0, 0, 0, VH); sky.addColorStop(0, "#120e1e"); sky.addColorStop(.6, "#251c38"); sky.addColorStop(1, "#3a2a4a");
+      cx.fillStyle = sky; cx.fillRect(0, 0, VW, VH);
+      stars.forEach(s => { const sx = ((s.x - cam * .05) % 600 + 600) % 600; if (sx < VW) R(sx, s.y, s.s, s.s, (frames + s.x) % 120 < 6 ? "#fff" : "rgba(255,246,220,.55)"); });
+      cx.fillStyle = "rgba(255,246,220,.12)"; cx.beginPath(); cx.arc(150 - cam * .02, 34, 18, 0, 7); cx.fill();
+      cx.fillStyle = "#fff6dc"; cx.beginPath(); cx.arc(150 - cam * .02, 34, 11, 0, 7); cx.fill();
+      for (let x = 0; x < VW; x += 2){ const i = Math.floor((x + cam * .2) / 2) % 400; R(x, hills[i], 2, VH - hills[i], "#2a2140"); }
+      trees.forEach(t => { const x = ((t.x - cam * .45) % 1400 + 1400) % 1400 - 40; if (x < -40 || x > VW + 40) return;
+        cx.fillStyle = "#1c1629"; cx.beginPath(); cx.moveTo(x, 156); cx.lineTo(x + t.w / 2, 156 - t.h * .8); cx.lineTo(x + t.w, 156); cx.fill(); R(x + t.w / 2 - 1, 156, 3, 20, "#1c1629"); });
+      R(0, 156, VW, VH - 156, "#1c1629");
+      cx.save(); cx.translate(-Math.round(cam), -CAMY);
+      // library at the end
+      const lx = 157 * T; R(lx, 5 * T, 12 * T, 8 * T, "#2d2440"); cx.fillStyle = "#3a2f52"; cx.beginPath(); cx.moveTo(lx - 8, 5 * T); cx.lineTo(lx + 6 * T, 2 * T); cx.lineTo(lx + 12 * T + 8, 5 * T); cx.fill();
+      [[159, 7], [166, 7]].forEach(([x, y]) => { R(x * T, y * T, 20, 22, "#ffd98a"); R(x * T + 9, y * T, 2, 22, "#2d2440"); R(x * T, y * T + 10, 20, 2, "#2d2440"); });
+      cx.fillStyle = "rgba(255,217,138,.18)"; cx.beginPath(); cx.arc(door.x + 16, door.y + 20, 34 + Math.sin(frames * .05) * 3, 0, 7); cx.fill();
+      R(door.x - 3, door.y - 3, door.w + 6, door.h + 3, "#5a3e2a"); R(door.x, door.y, door.w, door.h, "#ffd98a"); R(door.x + 15, door.y, 2, door.h, "#e0b860");
+      // tiles
+      const c0 = Math.max(0, Math.floor(cam / T)), c1 = Math.min(W - 1, c0 + 13);
+      for (let ty = 0; ty < H; ty++) for (let tx = c0; tx <= c1; tx++){
+        const t = g[ty][tx]; if (!t) continue; const x = tx * T, y = ty * T, hsh = hash(tx, ty);
+        if (t === 1){ R(x, y, T, T, "#3a2c3f"); if (hsh % 3 === 0) R(x + hsh % 11, y + 5 + hsh % 7, 2, 2, "#2b2032");
+          if (ty === 0 || g[ty - 1][tx] !== 1){ R(x, y, T, 4, "#5c7a5e"); R(x, y, T, 1, "#86a57a"); if (hsh % 2) R(x + hsh % 13, y - 2, 1, 2, "#86a57a"); } }
+        if (t === 2){ R(x, y + 2, T, 6, "#7a5a3a"); R(x, y + 2, T, 1, "#a07a4e"); R(x, y + 7, T, 1, "#4a3424"); R(x + 2, y + 4, 1, 1, "#3a2818"); R(x + 13, y + 4, 1, 1, "#3a2818"); }
+        if (t === 3){ R(x, y, T, T, "#5a3e2a"); for (let k = 0; k < 3; k++){ const c = BOOKS[(hsh + k) % 6]; R(x + 2 + k * 4, y + 3 + (hsh >> k) % 3, 3, 10 - (hsh >> k) % 3, c); } R(x, y + 13, T, 3, "#4a3222"); }
+        if (t === 4){ for (let k = 0; k < 4; k++){ cx.fillStyle = "#2a1f33"; cx.beginPath(); cx.moveTo(x + k * 4, y + T); cx.lineTo(x + k * 4 + 2, y + 6); cx.lineTo(x + k * 4 + 4, y + T); cx.fill(); R(x + k * 4 + 2, y + 6, 1, 2, "#a88ac0"); } }
+      }
+      movers.forEach(m => { R(m.x, m.y, m.w, 6, "#7a5a3a"); R(m.x, m.y, m.w, 1, "#a07a4e"); R(m.x + 4, m.y + 6, 2, 3, "#4a3424"); R(m.x + m.w - 6, m.y + 6, 2, 3, "#4a3424"); });
+      candles.forEach(c => { R(c.x + 1, c.y + 6, 6, 10, "#efe6d2"); R(c.x, c.y + 14, 8, 2, "#7a5a3a");
+        if (c.lit){ const f = Math.sin(frames * .3 + c.x) > 0 ? 1 : 0; cx.fillStyle = "rgba(255,217,138,.22)"; cx.beginPath(); cx.arc(c.x + 4, c.y + 2, 10, 0, 7); cx.fill(); R(c.x + 3, c.y + f, 2, 5, "#ffd98a"); R(c.x + 3, c.y + 3, 2, 2, "#ff9a4a"); }
+        else R(c.x + 3, c.y + 4, 2, 2, "#4a4058"); });
+      pages.forEach(p => { if (p.got) return; const b = Math.round(Math.sin(frames * .08 + p.x) * 2);
+        cx.fillStyle = "rgba(255,246,220,.18)"; cx.beginPath(); cx.arc(p.x + 4, p.y + 5 + b, 8, 0, 7); cx.fill();
+        R(p.x, p.y + b, 8, 10, "#f4eede"); R(p.x + 1, p.y + 2 + b, 6, 1, "#b9a98a"); R(p.x + 1, p.y + 4 + b, 5, 1, "#b9a98a"); R(p.x + 1, p.y + 6 + b, 6, 1, "#b9a98a"); R(p.x, p.y + b, 2, 10, GC); });
+      foes.forEach(f => { if (!f.alive){ if (f.dead < 20) R(f.x, f.y + 8, f.w, 4, "rgba(60,40,80," + (1 - f.dead / 20) + ")"); return; }
+        const b = Math.round(Math.sin(frames * .15 + f.x) * 1); R(f.x + 1, f.y + b, 12, 10, "#1a1324"); R(f.x, f.y + 2 + b, 14, 7, "#1a1324");
+        for (let k = 0; k < 4; k++) R(f.x + 1 + k * 3, f.y + 10 + ((frames >> 3) + k) % 2, 2, 2, "#1a1324");
+        R(f.x + 1, f.y + b, 12, 1, "#6b4d8a"); const ex = f.vx > 0 ? 7 : 3; R(f.x + ex, f.y + 4 + b, 2, 2, "#fff"); R(f.x + ex + 4, f.y + 4 + b, 2, 2, "#fff"); });
+      if (!(pl.inv > 0 && (pl.inv >> 2) % 2)) drawHero();
+      parts.forEach(p => R(p.x, p.y, 2, 2, p.c));
+      cx.restore();
+    }
+    function drawHero(){
+      const x = Math.round(pl.x), y = Math.round(pl.y), f = pl.face, leg = pl.ground ? Math.round(Math.sin(pl.step) * 2) : 2;
+      const X = (dx, w) => f > 0 ? x + dx : x + pl.w - dx - w;
+      R(X(2, 6), y, 6, 6, "#2a1d2e"); R(X(3, 5), y + 2, 5, 4, "#d9a67e"); R(X(6, 1), y + 3, 1, 1, "#2a1d2e");
+      R(X(1, 8), y + 6, 8, 6, GC); R(X(0, 10), y + 6, 10, 2, GC); R(X(f > 0 ? 7 : 1, 2), y + 8, 2, 3, "#d9a67e");
+      R(X(2, 2), y + 12, 2, 4 - Math.max(0, leg), "#2b2236"); R(X(6, 2), y + 12, 2, 4 - Math.max(0, -leg), "#2b2236");
+      R(X(-2, 3), y + 7 + (pl.ground ? 0 : -1), 3, 2, GC);
+    }
+
+    /* ---------- screens ---------- */
+    function hudUpdate(){ hud.querySelector(".hearts").textContent = "♥".repeat(Math.max(0, hearts)) + "♡".repeat(Math.max(0, 3 - hearts)); hud.querySelector(".pgs").textContent = `▤ ${got}/${total}`;
+      hud.querySelector('[data-g="sound"]').style.opacity = muted ? .4 : 1; }
+    function show(s){
+      state = s; ov.hidden = s === "play";
+      const done = save().done;
+      if (s === "title") ov.innerHTML = `<small>${esc(GAME.kicker)}</small><h2>${esc(GAME.title)}</h2><p>${esc(GAME.intro)}</p>
+        <button class="gm-btn" data-g="start">Main</button><button class="gm-btn ghost" data-g="help">Cara main</button>${done ? '<button class="gm-btn ghost" data-g="read">Baca semula buku</button>' : ""}`;
+      if (s === "help") ov.innerHTML = `<small>Cara main</small><p class="gm-help">◀ ▶ &nbsp;bergerak<br>⤒ &nbsp;lompat (tekan lama untuk lompat tinggi)<br>Lompat atas <b>bayang</b> untuk mengalahkannya<br>Elak duri dan jurang<br>Nyalakan <b>lilin</b> untuk menyimpan perjalanan<br>Kumpul halaman, dan cari pintu pustaka</p><button class="gm-btn" data-g="title">Faham</button>`;
+      if (s === "pause") ov.innerHTML = `<small>Berhenti seketika</small><h2>Rehat</h2><button class="gm-btn" data-g="resume">Sambung</button><button class="gm-btn ghost" data-g="restart">Mula semula</button><button class="gm-btn ghost" data-g="title">Menu</button>`;
+      if (s === "over") ov.innerHTML = `<small>Bayang menang kali ini</small><h2>Cuba lagi</h2><p>Halaman dikumpul: ${got}/${total}</p><button class="gm-btn" data-g="restart">Mula semula</button><button class="gm-btn ghost" data-g="title">Menu</button>`;
+      hudUpdate();
+    }
+    function win(){
+      if (state !== "play") return; state = "won"; sfx.win();
+      const secs = Math.round(frames / 60), best = save().best || 0;
+      setSave({ done: true, best: Math.max(best, got) });
+      setTimeout(() => ending(secs), 600);
+    }
+    function ending(secs){
+      const S = GAME.story || {};
+      endEl.hidden = false; endEl.innerHTML = `<div class="gm-ov" style="position:static;background:none;backdrop-filter:none;padding:0 0 18px"><small>${esc(GAME.endKicker)}</small></div>
+        <div class="bk-wrap"><div class="bk-cover" data-g="openbook"><span>${esc(GAME.bookKicker)}</span><b>${esc(GAME.book)}</b><span>${esc(me.name)}</span></div>
+          <div class="bk-page"><h3>${esc(S.title || "")}</h3>${(S.lines || []).length ? `<div class="poem">${S.lines.map(esc).join("<br>")}</div>` : ""}
+          ${S.sign ? `<div class="sign">${esc(S.sign)}</div>` : ""}${(S.paras || []).map(t => `<p class="para">${esc(t)}</p>`).join("")}</div></div>
+        <p class="gm-hint" data-hint>Ketik buku untuk membukanya</p>
+        ${secs !== undefined ? `<div class="gm-stats">Halaman ${got}/${total} · Masa ${mmss(secs)}</div>` : '<div class="gm-stats"></div>'}
+        ${GAME.link && GAME.link.url ? `<a class="gm-btn" href="${esc(GAME.link.url)}" target="_blank" rel="noopener">${esc(GAME.link.label || "Baca kisah penuh")}</a>` : ""}
+        <button class="gm-btn ghost" data-g="closeend">Tutup</button>`;
+      requestAnimationFrame(() => endEl.classList.add("show"));
+    }
+
+    /* ---------- controls ---------- */
+    const press = (k, on) => {
+      if (k === "jump"){ if (on && !keys.jump) jumpBuf = 7; if (!on && pl && pl.vy < -2) pl.vy *= .5; }
+      keys[k] = on; v.querySelectorAll(`[data-k="${k}"]`).forEach(b => b.classList.toggle("on", on));
+    };
+    v.querySelectorAll("[data-k]").forEach(b => {
+      const k = b.dataset.k;
+      b.addEventListener("pointerdown", e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {} press(k, true); });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach(t => b.addEventListener(t, () => press(k, false)));
+      b.addEventListener("contextmenu", e => e.preventDefault());
+    });
+    const KM = { ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right", ArrowUp: "jump", w: "jump", W: "jump", " ": "jump" };
+    const onKey = e => {
+      if (topView() !== v) return;
+      if (e.key === "Escape" || e.key === "p"){ e.stopImmediatePropagation(); e.preventDefault(); if (e.type === "keydown"){ if (state === "play") show("pause"); else if (state === "pause"){ show("play"); } } return; }
+      const k = KM[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (state === "play") press(k, e.type === "keydown");
+    };
+    window.addEventListener("keydown", onKey, true); window.addEventListener("keyup", onKey, true);
+    v.addEventListener("click", e => {
+      const b = e.target.closest("[data-g]"); if (!b) return; const a = b.dataset.g;
+      if (a === "start" || a === "restart"){ resetLevel(); endEl.hidden = true; show("play"); }
+      if (a === "help") show("help");
+      if (a === "title"){ endEl.hidden = true; endEl.classList.remove("show"); show("title"); }
+      if (a === "resume") show("play");
+      if (a === "pause" && state === "play") show("pause");
+      if (a === "sound"){ muted = !muted; setSave({ muted }); hudUpdate(); }
+      if (a === "read") ending();
+      if (a === "openbook"){ b.closest(".bk-wrap").classList.add("open"); const h = endEl.querySelector("[data-hint]"); if (h) h.style.visibility = "hidden"; beep(392, .4, "sine", .05, 523); }
+      if (a === "closeend"){ endEl.classList.remove("show"); setTimeout(() => { endEl.hidden = true; show("title"); }, 400); }
+    });
+
+    /* ---------- loop ---------- */
+    let last = performance.now(), accT = 0, raf = 0, alive = true;
+    const loop = now => {
+      if (!alive) return;
+      accT = Math.min(100, accT + (now - last)); last = now;
+      while (accT >= 1000 / 60){ if (state === "play") update(); else frames++; accT -= 1000 / 60; }
+      if (state === "play") hudUpdate();
+      draw(); raf = requestAnimationFrame(loop);
+    };
+    const vis = () => { if (document.hidden && state === "play") show("pause"); };
+    document.addEventListener("visibilitychange", vis);
+    v._onClose = () => { alive = false; cancelAnimationFrame(raf); window.removeEventListener("keydown", onKey, true); window.removeEventListener("keyup", onKey, true); document.removeEventListener("visibilitychange", vis); try { ac && ac.close(); } catch (e) {} };
+    resetLevel(); show("title"); raf = requestAnimationFrame(loop);
+    v._game = { get state(){ return state; }, get got(){ return got; }, get hearts(){ return hearts; }, total, pl: () => pl, door, teleport: (x, y) => { pl.x = x; pl.y = y; } };
+  }
+}
+
+/* ===================== OPENING SCREENS ===================== */
+(() => {
+  const ob = document.getElementById("ob"); if (!ob) return;
+  const OKKEY = "psb-spoiler-ok";
+  const ok = () => { try { return sessionStorage.getItem(OKKEY) === "1"; } catch (e) { return false; } };
+  const setOk = () => { try { sessionStorage.setItem(OKKEY, "1"); } catch (e) {} };
+  const D = ONBOARD.disclaimer, S = ONBOARD.select, C = ONBOARD.confirm;
+  const findP = k => ONBOARD.phones.find(p => p.key === k);
+  const e = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  let n = 0;
+
+  // drifting dust
+  const dust = ob.querySelector(".ob-dust");
+  for (let i = 0; i < 18; i++){ const d = document.createElement("i");
+    d.style.left = (Math.random() * 100) + "%"; d.style.animationDuration = (14 + Math.random() * 16) + "s"; d.style.animationDelay = (-Math.random() * 20) + "s";
+    d.style.setProperty("--dx", (Math.random() * 60 - 30) + "px"); const s = 1.5 + Math.random() * 2.5; d.style.width = d.style.height = s + "px"; dust.appendChild(d); }
+
+  function render(id, html, glow){
+    ob.querySelectorAll(".ob-scr").forEach(s => s.hidden = true);
+    const scr = ob.querySelector("#" + id); scr.innerHTML = html; scr.hidden = false;
+    ob.style.setProperty("--obglow", glow || "rgba(232,207,134,.16)");
+    scr.classList.remove("show"); void scr.offsetWidth; scr.classList.add("show"); ob.scrollTop = 0;
+    return scr;
+  }
+  function showDisclaimer(next){
+    n = 0;
+    const scr = render("obDisc", `<div class="ob-warn fx" style="--i:${n++}">!</div>
+      <div class="ob-kick fx" style="--i:${n++}">${e(D.kicker)}</div><h1 class="ob-title fx" style="--i:${n++}">${e(D.title)}</h1>
+      ${D.paras.map(p => `<p class="ob-p fx" style="--i:${n++}">${e(p)}</p>`).join("")}
+      <p class="ob-p strong fx" style="--i:${n++}">${e(D.choice)}</p><div class="ob-spacer"></div>
+      <button class="ob-btn fx" style="--i:${n++}" data-ob="accept">${e(D.button)}</button>
+      <p class="ob-fine fx" style="--i:${n++}">${e(D.fine)}</p>`);
+    scr.querySelector('[data-ob="accept"]').onclick = () => { setOk(); next(); };
+  }
+  function showSelect(){
+    n = 0;
+    const scr = render("obSel", `<div class="ob-kick fx" style="--i:${n++}">${e(S.kicker)}</div><h1 class="ob-title fx" style="--i:${n++}">${e(S.title)}</h1>
+      ${S.text ? `<p class="ob-p fx" style="--i:${n++}">${e(S.text)}</p>` : ""}
+      <div class="ob-list">${ONBOARD.phones.map((p, i) => `<button class="ob-card fx" style="--i:${n++};--c:${p.color}${p.color2 ? `;--c2:${p.color2}` : ""}" data-pick="${p.key}">
+        <span class="ob-spine"></span><span><span class="num">${String(i + 1).padStart(2, "0")}</span><b>${e(p.name)}</b><small>${e(p.book)}</small></span><span class="go">›</span></button>`).join("")}</div>`);
+    scr.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => showIntro(b.dataset.pick));
+  }
+  function showIntro(k){
+    const p = findP(k); if (!p) return; n = 0;
+    const scr = render("obIntro", `<div class="ob-book fx" style="--i:${n++};--c:${p.color}"></div>
+      <div class="ob-kick fx" style="--i:${n++}">${e(p.num)} — ${e(p.name)}</div><h1 class="ob-title fx" style="--i:${n++}">${e(p.title)}</h1>
+      ${p.paras.map(t => `<p class="ob-p fx" style="--i:${n++}">${e(t)}</p>`).join("")}
+      <p class="ob-q fx" style="--i:${n++}">${e(p.question)}</p><div class="ob-spacer"></div>
+      <div class="ob-confirm fx" style="--i:${n++}"><div class="ob-kick">${e(C.kicker)}</div><p>${e(C.question)}</p>
+        <button class="ob-btn" data-ob="open" style="border-color:${p.color2 || p.color}">${e(C.yes)}</button>
+        ${C.back ? `<button class="ob-link" data-ob="back">${e(C.back)}</button>` : ""}</div>`, `color-mix(in srgb, ${p.color} 34%, transparent)`);
+    scr.classList.add("ob-intro");
+    const bk = scr.querySelector('[data-ob="back"]'); if (bk) bk.onclick = showSelect;
+    scr.querySelector('[data-ob="open"]').onclick = () => {
+      if (typeof OWNER !== "undefined" && k === OWNER){ ob.classList.add("leaving"); setTimeout(() => { ob.hidden = true; ob.classList.remove("leaving"); }, 600); }
+      else { ob.classList.add("leaving"); setTimeout(() => { location.href = p.link + "#buka"; }, 450); }
+    };
+  }
+  const own = typeof OWNER !== "undefined" ? OWNER : null;
+  const openStraight = location.hash === "#buka";
+  if (openStraight){ try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {} }
+  ob.hidden = false;
+  if (!own){ ok() ? showSelect() : showDisclaimer(showSelect); }
+  else if (!ok()) showDisclaimer(() => showIntro(own));
+  else if (openStraight) ob.hidden = true;
+  else showIntro(own);
 })();
 
 </script>
