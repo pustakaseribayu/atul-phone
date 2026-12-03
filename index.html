@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Telefon Atul</title>
+<title>Telefon Jebat</title>
 <style>
 :root{
   --page:#d8d3e2; --surface:#ffffff; --surface2:#f2f2f7; --text:#111114; --muted:#8a8a93;
@@ -685,41 +685,41 @@ button:focus-visible{outline:2px solid #7A86C8; outline-offset:2px; border-radiu
 </div>
 
 <div class="ob" id="ob" hidden><div class="ob-dust"></div><section class="ob-scr" id="obDisc" hidden></section><section class="ob-scr" id="obSel" hidden></section><section class="ob-scr" id="obIntro" hidden></section></div>
+<script>window.PSB_IG_DATA = {}; function PSB_IG(k, d){ window.PSB_IG_DATA[k] = d; }</script>
+<script src="../anggun-phone/instagram.js"></script>
+<script src="../jebat-phone/instagram.js"></script>
+<script src="../harun-phone/instagram.js"></script>
+<script src="../nuha-phone/instagram.js"></script>
+<script src="../atul-phone/instagram.js"></script>
+<script src="../bulan-phone/instagram.js"></script>
 <script>
 /* =====================================================================
    EDIT YOUR STORY HERE (Atul's phone)
    Everything the reader sees comes from the data below.
+   INSTAGRAM posts, stories and profiles are NOT here: they are in the
+   file instagram.js inside each character's own repository.
    ===================================================================== */
 
 /* HOW TO WRITE MESSAGES
-   { "d": "Saturday 2:14 PM" }                 a day divider
+   { "d": "Saturday 2:14 PM" }                  a day divider
    { "f": "nuha", "t": "hello" }                 a text message from nuha
    { "f": "nuha", "img": "pics/medal.jpg" }      a picture message
-   { "f": "nuha", "img": "pics/a.jpg", "t": "!" } a picture with text under it
    { "f": "jebat", "t": "ok", "s": "Read" }      small status under a message ("Read" or "Delivered")
+   "idea" next to an empty "img" says which picture belongs there. Readers never see it.
 
    HOW TO ADD YOUR OWN PICTURES
-   1. Upload the picture into this same GitHub repository
-      (put it in a folder called pics to keep things tidy).
-   2. Write its path in quotes, e.g. "pics/raya.jpg".
-      Spelling and capital letters must match exactly: Raya.JPG is not raya.jpg.
-   3. If a picture can't be found, the phone shows the colour block instead.
-
-   Places you can use a picture:
-   - WALLPAPER below                 lock and home screen background
-   - "pic" on any person in PEOPLE   their profile picture
-   - "pic" on a group chat           the group's picture
-   - "img" in a message              a picture sent in chat
-   - "img" in PHOTOS                 a photo in Galeri
-   - "img" in NOTES                  a picture at the bottom of a note
+   1. Upload the picture into this same GitHub repository, in a folder called pics.
+   2. Write its path in quotes, e.g. "pics/raya.jpg". Spelling and capitals must match exactly.
+   3. If a picture can't be found, the phone shows a colour block instead.
 */
 
 const OWNER = "atul";
 const PASSCODE = "0160";
 const PASSCODE_HINT = "Hint: the night Bayu wrote about me.";
-const STORY_DATE = "Wednesday, November 11";
+const STORY_TODAY = "2026-10-14";   // the phone's "today" (year-month-day): sets the lock screen date and Calendar
 const WALLPAPER = "";   // e.g. "pics/wallpaper.jpg"  (leave empty for the book-spine wallpaper)
 
+// Contacts. "hidden": true = appears in chats but not in the Contacts list
 const PEOPLE = {
   anggun: {"name": "Anggun", "color": "#6B3A7D", "ink": "#fff", "book": "Kundang", "pic": ""},
   jebat: {"name": "Jebat", "color": "#C9A13B", "ink": "#1b1405", "book": "Kencana", "pic": ""},
@@ -727,58 +727,68 @@ const PEOPLE = {
   nuha: {"name": "Nuha", "color": "#B3262E", "ink": "#fff", "book": "Kirmizi", "pic": ""},
   atul: {"name": "Atul", "color": "#8C97D4", "ink": "#11142e", "book": "Lembayung", "pic": ""},
   bulan: {"name": "Bulan", "color": "#23212C", "ink": "#fff", "book": "Langking", "pic": ""},
-  nocid: {"name": "No Caller ID", "color": "#6b6578", "ink": "#fff", "hidden": true, "pic": ""},
+  mak: {"name": "Mak", "color": "#a07a8c", "ink": "#fff", "pic": ""},
 };
 
 const HOME_QUOTE = {"text": "Percaya dengan gerak hatimu, bawa langkahmu mengikut tiupan angin.", "src": "Seri Bayu"};
 
 const CHATS = [
   {
-    id: "pustaka", name: "Anak Pustaka 🍃", group: true, members: ["anggun", "jebat", "harun", "nuha", "atul", "bulan"],
+    id: "pustaka", name: "Anak Pustaka 📚", group: true, members: ["anggun", "jebat", "harun", "nuha", "atul", "bulan"],
     messages: [
-      {"d": "Saturday 2:14 PM"},
-      {"f": "nuha", "t": "guys."},
-      {"f": "nuha", "t": "GUYS."},
-      {"f": "nuha", "t": "coach call aku tadi. dia nak aku masuk skuad negeri 🏃‍♀️"},
-      {"f": "bulan", "t": "KAK NUHAAAA"},
-      {"f": "bulan", "t": "tahniah!!! 🎉🎉🎉"},
-      {"f": "anggun", "t": "Alhamdulillah. Mak ayah Nuha dah tahu?"},
-      {"f": "nuha", "t": "...belum"},
-      {"f": "nuha", "t": "tapi kali ni aku tak minta izin. aku bagitahu je."},
-      {"f": "harun", "t": "bangga dengan kau"},
-      {"f": "jebat", "t": "Proud of you. Dinner Sabtu ni, aku belanja."},
-      {"f": "nuha", "t": "kau ni memang tak reti cakap melayu penuh eh bat"},
-      {"f": "jebat", "t": "Saya fasih. Saya cuma memilih."},
-      {"f": "bulan", "t": "abang jebat belanja!! nak sate ikan"},
-      {"f": "anggun", "t": "Bulan."},
-      {"f": "bulan", "t": "hehe ok bukan sate ikan"},
-      {"f": "atul", "t": "🍃"},
-      {"f": "harun", "t": "atul setuju tu"},
-      {"f": "atul", "t": "setuju."},
-      {"d": "Sunday 9:02 PM"},
-      {"f": "anggun", "t": "Kelas mengaji habis pukul 9. Saya datang terus lepas tu."},
-      {"f": "harun", "t": "aku habis shift 8. boleh ambik bulan"},
-      {"f": "bulan", "t": "abang harun naik motor ke 😭 tudung aku nanti"},
-      {"f": "harun", "t": "kereta. dah beli kereta"},
-      {"f": "nuha", "t": "WHAT"},
-      {"f": "jebat", "t": "Finally."},
-      {"f": "harun", "t": "second hand. tapi aku punya."},
-      {"f": "anggun", "t": "🤍"},
-      {"d": "Yesterday 1:47 AM"},
-      {"f": "bulan", "t": "kak atul"},
-      {"f": "bulan", "t": "aku mimpi pustaka tu lagi"},
-      {"f": "atul", "t": "aku pun."},
-      {"f": "jebat", "t": "Same."},
-      {"f": "anggun", "t": "Kadang saya rasa dia masih dengar kita."},
-      {"f": "harun", "t": "dia dengar."},
-      {"f": "nuha", "t": "ok jangan buat aku nangis sebelum training esok"},
-      {"f": "jebat", "t": "Sabtu. Pukul 8. Jangan lambat."},
+      {"d": "Tuesday 1:15 AM"},
+      {"f": "jebat", "t": "Hi guys"},
+      {"f": "jebat", "t": "Don’t freak out but…"},
+      {"f": "jebat", "img": "", "idea": "Gambar kaki dengan cast"},
+      {"f": "jebat", "t": "Ada accident sikit"},
+      {"d": "Tuesday 6:47 AM"},
+      {"f": "harun", "t": "WEH"},
+      {"f": "harun", "t": "awal gila kau mesej semata-mata nak bagitahu kau eksiden?"},
+      {"f": "harun", "t": "kau kat mana sekarang??"},
+      {"f": "jebat", "t": "Dekat rumah. Kan nampak dalam gambar tu kaki berbalut dah"},
+      {"f": "harun", "t": "kau memang gila kan. lain kali update kasi habis betul-betul"},
+      {"f": "harun", "t": "nak tercabut jantung aku tengok gambar tu"},
+      {"f": "bulan", "t": "ABANG JEBATTT"},
+      {"f": "bulan", "t": "Semoga sembuh cepat 😭"},
+      {"f": "atul", "t": "😱"},
+      {"f": "atul", "t": "Atul nak datang lawat"},
+      {"f": "anggun", "t": "Ya Allah Jebat"},
+      {"f": "anggun", "t": "Macam mana boleh jadi macam tu?"},
+      {"f": "anggun", "t": "Nanti akak ambil Atul. Kita pergi lawat abang Jebat dekat rumah dia"},
+      {"f": "jebat", "t": "Cedera sikit je, tak patah pun. Terlanggar divider sebab nak elak mat rempit"},
+      {"f": "nuha", "t": "SIKIT?"},
+      {"f": "harun", "t": "ish mat rempit ehh"},
+      {"f": "harun", "t": "perangai diorang memang"},
+      {"f": "atul", "t": "Atul bawa buah"},
+      {"f": "jebat", "t": "Tak datang lawat pun tak apa. Benda sikit je"},
+      {"f": "atul", "t": "Datang"},
+      {"f": "jebat", "t": "Tak payah"},
+      {"f": "atul", "t": "Datang!"},
+      {"f": "bulan", "t": "Jangan lawan kak Atul, abang Jebat"},
+      {"f": "jebat", "t": "🫩"},
+      {"d": "Thursday 2:58 PM"},
+      {"f": "bulan", "t": "Bulan tengah baca buku yang abang Jebat recommend hari tu"},
+      {"f": "bulan", "t": "Best gila. Macam baca buku pasal kita"},
+      {"f": "jebat", "t": "Kan?"},
+      {"f": "bulan", "t": "Jadi Bulan pun nak recommend untuk semua baca buku tu"},
+      {"f": "nuha", "t": "macam baca pasal kita? pasti bukan tu buku yang tercicir dari pustaka seri bayu?"},
+      {"f": "harun", "t": "kau jangan macam-macam, Nuha. Meremang aku"},
+      {"f": "nuha", "t": "Cakap saja hahahah"},
+      {"f": "jebat", "t": "Bukanlah. Aku beli kot buku ni"},
+      {"f": "atul", "t": "👻"},
+      {"f": "nuha", "t": "mana tahu kan 👀"},
+      {"f": "anggun", "t": "Dua kali lima je korang ni"},
+      {"f": "anggun", "t": "Jebat, nanti saya nak pinjam juga buku Bulan cakap tu"},
+      {"f": "jebat", "t": "Okey, nanti saya bagi"},
+      {"f": "atul", "t": "🥰"},
     ],
     // AUTO-REPLIES: when the reader types a message in this chat
     auto: {
       "keys": [   // if the message contains one of these words, send this reply
-        {"keys": ["sabtu", "dinner", "makan", "lapar"], "say": [{"f": ["nuha", "bulan"], "t": "SABTU!! aku dah lapar dari sekarang"}, {"f": ["anggun", "harun"], "t": "Jangan lambat semua."}]},
-        {"keys": ["bayu", "pustaka", "mimpi", "pondok"], "say": [{"f": ["anggun", "harun"], "t": "Kita semua masih ingat, kan?"}, {"f": ["atul", "bulan"], "t": "🍃"}]},
+        {"keys": ["sabtu", "dinner", "makan", "lapar"], "say": [{"f": ["nuha", "bulan"], "t": "jom! siapa belanja kali ni? 👀"}, {"f": ["harun", "anggun"], "t": "jangan pandang aku."}]},
+        {"keys": ["bayu", "pustaka", "mimpi", "pondok", "hutan"], "say": [{"f": ["anggun", "harun"], "t": "Kita semua masih ingat, kan?"}, {"f": ["atul", "bulan"], "t": "🍃"}]},
+        {"keys": ["kahwin", "nikah", "majlis"], "say": [{"f": ["bulan", "nuha"], "t": "TAK SABAR NAK TENGOK KAK ANGGUN DENGAN ABANG JEBAT 🥹"}, {"f": ["harun", "atul"], "t": "jangan lupa jemput."}]},
+        {"keys": ["badminton", "match", "perlawanan"], "say": [{"f": ["nuha", "bulan"], "t": "5 Disember! datang tau semua 🏸"}]},
         {"keys": ["rindu", "sayang"], "say": [{"f": ["bulan", "nuha"], "t": "aku pun rindu korang 🥹"}]},
         {"keys": ["tolong", "help", "takut"], "say": [{"f": ["harun", "jebat"], "t": "kenapa? kau kat mana?"}]},
         {"keys": ["au", "cerita lagi", "nak tahu"], "say": [{"f": ["anggun", "jebat"], "t": "Ada orang tulis kisah kita. Nak baca?", "link": {"url": "", "title": "Baca AU penuh", "text": "Pustaka Seri Bayu · AU", "badge": "AU"}}]},
@@ -786,99 +796,115 @@ const CHATS = [
       "fallback": [   // otherwise, these replies in order, one per message
         [{"f": ["bulan", "nuha"], "t": "hahaha apa ni"}],
         [{"f": ["harun", "anggun"], "t": "kau okay ke?"}],
-        [{"f": ["nuha", "bulan"], "t": "wait. ni bukan cara kau menaip."}, {"f": ["atul", "anggun"], "t": "siapa ni?"}],
+        [{"f": ["nuha", "bulan"], "t": "wait. ni bukan cara kau menaip."}, {"f": ["atul", "anggun"], "t": "Siapa ni?"}],
         [{"f": ["anggun", "harun"], "t": "Kalau awak bukan dia… tolong pulangkan telefon tu."}],
+      ]
+    }
+  },
+  {
+    id: "dm-mak", name: "Mak", with: "mak",
+    messages: [
+      {"d": "Monday 5:56 PM"},
+      {"f": "atul", "t": "Kenapa Mak call Atul?"},
+      {"f": "mak", "t": "Cuti nanti kamu baliklah. Mak nak ajak pergi lawat kubur Bapak"},
+      {"d": "Monday 6:20 PM"},
+      {"f": "mak", "t": "Atul?"},
+      {"f": "atul", "t": "Dengan kubur Kauthar sekali?"},
+      {"f": "mak", "t": "Ya, Atul. Kita lawat Kauthar sekali"},
+      {"f": "atul", "t": "👍"},
+    ],
+    // AUTO-REPLIES: when the reader types a message in this chat
+    auto: {
+      "keys": [   // if the message contains one of these words, send this reply
+        {"keys": ["kubur", "bapak", "kauthar"], "say": [{"t": "Ya, Atul. Kita pergi sama-sama."}]},
+      ],
+      "fallback": [   // otherwise, these replies in order, one per message
+        [{"t": "Atul?"}],
+        [{"t": "Cuti nanti balik ya."}],
+        [{"t": "Ni Atul ke? Atul tak pernah mesej panjang."}],
       ]
     }
   },
   {
     id: "dm-nuha", name: "Nuha", with: "nuha",
     messages: [
-      {"d": "Tuesday 6:10 AM"},
-      {"f": "nuha", "t": "dah bangun?"},
-      {"f": "atul", "t": "dah."},
-      {"f": "nuha", "t": "lari 5k jom. taman tasik."},
+      {"d": "Tuesday 8:25 AM"},
+      {"f": "nuha", "t": "free sabtu ni?"},
+      {"f": "atul", "t": "?"},
+      {"f": "nuha", "t": "pergi jog nak? dekat Taman Tasik Titiwangsa"},
+      {"f": "atul", "t": "Jauh sikit"},
+      {"f": "nuha", "t": "☹️"},
+      {"f": "atul", "t": "Nanti Atul pergi naik teksi"},
+      {"f": "nuha", "t": "yeay! takpe, tambang nanti kak nuha bayarkan"},
+      {"f": "nuha", "t": "sebab coach kak nuha akan hantar kak nuha ke sana nanti. dia suruh tingkatkan stamina. so kak nuha suruh dia bawa kak nuha ke tempat best sikit"},
       {"f": "atul", "t": "👍"},
-      {"d": "Tuesday 7:02 AM"},
-      {"f": "nuha", "t": "kau laju gila hari ni"},
-      {"f": "nuha", "t": "kau okay ke"},
-      {"f": "atul", "t": "surat dari penjara sampai semalam."},
-      {"f": "nuha", "t": "..."},
-      {"f": "nuha", "t": "nak cerita?"},
-      {"f": "atul", "t": "belum."},
-      {"f": "nuha", "t": "ok. esok lari lagi. aku tunggu depan rumah kau."},
-      {"f": "atul", "t": "terima kasih nuha"},
+      {"f": "nuha", "t": "nanti kak nuha belanja lunch"},
+      {"f": "atul", "t": "👍"},
+      {"d": "Saturday 8:59 AM"},
+      {"f": "atul", "t": "Kak Nuha mana?"},
+      {"f": "nuha", "t": "bagi location. nanti kak nuha ke atul"},
+      {"f": "atul", "t": "📍 Location"},
+      {"f": "nuha", "t": "jangan gerak mana-mana. kalau ada orang bagi gula-gula jangan ambil"},
+      {"f": "atul", "t": "Dah ambil"},
+      {"f": "nuha", "t": "atul!!"},
+      {"f": "atul", "t": "Atul dah kena tangkap"},
+      {"f": "nuha", "t": "jangan melawak macam tu. kak nuha lari ke kamu bebetul ni"},
+      {"f": "atul", "t": "🍭"},
     ],
     // AUTO-REPLIES: when the reader types a message in this chat
     auto: {
       "keys": [   // if the message contains one of these words, send this reply
-        {"keys": ["lari", "run"], "say": [{"t": "JOM. 6 pagi depan rumah kau"}]},
-        {"keys": ["ayah", "surat"], "say": [{"t": "aku ada kalau kau nak cerita"}]},
+        {"keys": ["lari", "jog", "tasik"], "say": [{"t": "JOM. kak nuha bayar teksi!"}]},
       ],
       "fallback": [   // otherwise, these replies in order, one per message
         [{"t": "eh atul mesej dulu?? 😳"}],
-        [{"t": "atul... kau okay?"}],
+        [{"t": "atul… kau okay?"}],
         [{"t": "wait. atul tak pernah taip banyak macam ni. siapa ni?"}],
       ]
     }
   },
   {
-    id: "dm-bulan", name: "Bulan", with: "bulan",
+    id: "dm-anggun", name: "Anggun", with: "anggun",
     messages: [
-      {"d": "Yesterday 1:52 AM"},
-      {"f": "bulan", "t": "kak atul tak tidur lagi?"},
-      {"f": "atul", "t": "tak."},
-      {"f": "bulan", "t": "dalam mimpi tu Bayu senyum"},
-      {"f": "atul", "t": "dia selalu senyum."},
-      {"f": "bulan", "t": "aku rindu dia"},
-      {"f": "atul", "t": "aku pun."},
-      {"f": "atul", "t": "tidur bulan. esok tolong tok kat gerai."},
-      {"f": "bulan", "t": "ok 🌙"},
+      {"d": "Friday 3:28 PM"},
+      {"f": "atul", "t": "Kak Anggun"},
+      {"f": "atul", "t": "Ada baju kurung warna biru tak?"},
+      {"f": "anggun", "t": "Ada. Macam-macam biru ada. Nak pinjam ke?"},
+      {"f": "atul", "t": "Ada majlis tema warna biru tapi Atul tak ada baju"},
+      {"f": "anggun", "t": "Okey nanti akak hantar ke kamu time cuti"},
+      {"f": "anggun", "t": "Akak balik kelas nanti, kita buat video call. Boleh kamu tengok live baju-baju biru akak. Kamu pilih"},
+      {"f": "atul", "t": "👍"},
+      {"f": "atul", "t": "Terima kasih"},
+      {"f": "anggun", "t": "❤️"},
     ],
     // AUTO-REPLIES: when the reader types a message in this chat
     auto: {
       "keys": [   // if the message contains one of these words, send this reply
-        {"keys": ["tidur", "mimpi"], "say": [{"t": "aku pun tak boleh tidur 🌙"}]},
+        {"keys": ["baju", "biru"], "say": [{"t": "Nanti kita video call, kamu pilih ❤️"}]},
       ],
       "fallback": [   // otherwise, these replies in order, one per message
-        [{"t": "kak atul!!"}],
-        [{"t": "kak atul cakap banyak harini 😳"}],
-        [{"t": "kak... ni betul ke kak atul?"}],
+        [{"t": "Ya, Atul?"}],
+        [{"t": "Akak ada je kalau nak cerita."}],
+        [{"t": "Atul… ini bukan Atul, kan?"}],
       ]
     }
   }
 ];
 
 const NOTES = [
-  {"title": "Benda yang aku tak cakap", "when": "Tuesday 11:02 PM", "body": "Aku boleh bercakap sekarang. Dengan Nuha. Dengan Bulan. Kadang-kadang dengan Kak Anggun.\n\nTapi bila ada orang baru, suara aku hilang lagi.\n\nTak apa. Diam pun satu bahasa. Mereka berlima faham bahasa tu."},
-  {"title": "Surat untuk Ayah (draf)", "when": "Monday", "body": "Ayah,\n\nSurat Ayah sampai. Aku dah baca tiga kali.\nAku belum tahu nak balas apa.\n\nTapi aku simpan."},
-  {"title": "Pustaka", "when": "Yesterday 2:10 AM", "body": "Lilin bergerak ikut angin.\nBuku aku tak pernah aku sentuh masa tu.\n\nKalau aku jumpa dia lagi, aku nak sentuh. Aku nak tahu apa yang tertulis."},
+  {"title": "Teksi", "when": "Sep 2", "body": "Pakcik Amir - xxx-xxxxxxx\nKak Mona - xxx-xxxxxxx\nPakcik Luth - xxx-xxxxxxx"},
 ];
 
-// Add  "img": "https://..."  to any photo to show a real picture instead of a colour block
-const PHOTOS = [
-  {"cap": "Langit pukul 6 pagi. Lembayung.", "who": "atul", "when": "Tuesday"},
-  {"cap": "Kasut lari Nuha bagi.", "who": "nuha", "when": "September"},
-  {"cap": "Gerai Tok. Bulan bagi aku sate ikan percuma.", "who": "bulan", "when": "October"},
-  {"cap": "Surat Ayah. Belum balas.", "who": "atul", "when": "Monday"},
-];
+// Photos app. Leave empty to show this person's own Instagram pictures.
+const PHOTOS = [];
 
 const EVENTS = [
-  {"when": "Wednesday, Nov 11 • 6:30 AM", "title": "Lari dengan Nuha", "who": "nuha"},
-  {"when": "Saturday, Nov 14 • 8:00 PM", "title": "Dinner Anak Pustaka", "who": "jebat"},
+
 ];
 
-const LOCK_NOTIF = {"chat": "dm-nuha", "from": "nuha", "text": "ok. esok lari lagi. aku tunggu depan rumah kau.", "when": "Tuesday"};
+const LOCK_NOTIF = {"chat": "pustaka", "from": "jebat", "text": "Ada accident sikit", "when": "Tuesday"};
 
-/* ---------- INSTAGRAM ----------
-   Shared by all six phones. "by" = who posted, "likes" = who liked it
-   (if this phone's owner is in the list, the heart starts red),
-   "extra" = how many other people liked it, "img" = a picture path.  */
-/* ---------- GAME: JEJAK BAYU ----------
-   title  = the game's name (also the app name on the home screen)
-   book   = the book the player wins at the end
-   story  = what's written inside the book: "lines" (a poem), "sign", and "paras" (paragraphs)
-   link   = optional button under the book, e.g. to the full story online */
+/* ---------- GAME: JEJAK BAYU ---------- */
 const GAME = {
  "title": "Jejak Bayu",
  "kicker": "Permainan",
@@ -904,8 +930,7 @@ const GAME = {
 };
 
 /* ---------- OPENING SCREENS ----------
-   The spoiler warning, then this character's intro.
-   Change the words inside the quotes. Keep the spoiler warning the same in all six files. */
+   The spoiler warning, then this character's intro. Keep the spoiler warning the same in all six files. */
 const ONBOARD = {
  "disclaimer": {
   "kicker": "Sebelum anda meneruskan…",
@@ -946,1005 +971,425 @@ const ONBOARD = {
 
 /* ---------- PHONE APP ----------
    favorites = people on the Favorites tab
-   recents   = call history, newest first. type: "in", "out" or "missed"
-   voicemails: "text" is what the caller says (shown as a transcript).
-   Add "audio": "voice/voicemail.m4a" to play a real recording.
-   answers   = what each person says when the reader calls them.
-               Put a voice note in "audio" (e.g. "voice/harun.m4a"). "text" shows as subtitles.
+   recents   = call history, newest first. type: "in", "out" or "missed"; "count" = how many times
+   voicemails: "text" is what the caller says (shown as a transcript). Add "audio": "voice/x.m4a" for a real recording.
+   answers   = what each person says when the reader calls them. "audio" = their voice note, "text" = subtitles.
                Anyone not listed here never picks up ("No Answer"). */
 const CALLS = {
  "favorites": [
-  "nuha",
-  "bulan"
+  "anggun",
+  "mak",
+  "nuha"
  ],
  "recents": [
   {
-   "who": "nocid",
+   "who": "nuha",
+   "type": "in",
+   "when": "Yesterday"
+  },
+  {
+   "who": "mak",
+   "type": "out",
+   "when": "Monday"
+  },
+  {
+   "who": "mak",
    "type": "missed",
    "when": "Monday"
   },
   {
-   "who": "nuha",
-   "type": "in",
-   "when": "Tuesday"
-  },
-  {
    "who": "anggun",
    "type": "in",
-   "when": "Sunday"
-  },
-  {
-   "who": "bulan",
-   "type": "out",
-   "when": "Saturday"
+   "when": "Friday"
   }
  ],
  "voicemails": [
   {
-   "who": "nocid",
+   "who": "mak",
    "when": "Monday",
-   "dur": "0:27",
-   "text": "Atul... ni Ayah. Ayah ada lima minit je. Ayah tahu Atul belum balas surat Ayah. Tak apa. Ayah tunggu."
+   "text": "Mak niat nak buat tahlil dengan orang-orang kampung. Atul nanti call mak balik",
+   "dur": "0:07"
   }
  ],
  "answers": {
   "nuha": {
-   "text": "Atul! Esok lari kan? Aku tunggu depan rumah kau.",
-   "audio": ""
-  },
-  "bulan": {
-   "text": "Kak Atul! Aku tak boleh tidur lagi…",
+   "text": "Atul! Sabtu ni jog kan? Kak Nuha belanja lunch!",
    "audio": ""
   },
   "anggun": {
-   "text": "Atul. Tak apa kalau tak nak cakap. Kakak dengar je.",
+   "text": "Atul. Tak apa kalau tak nak cakap. Akak dengar je.",
+   "audio": ""
+  },
+  "bulan": {
+   "text": "Kak Atul! Bulan rindu!",
    "audio": ""
   },
   "jebat": {
-   "text": "Atul. Kau okay? Ketuk telefon dua kali kalau okay.",
+   "text": "Atul. Kaki aku okey. Jangan risau.",
    "audio": ""
   },
   "harun": {
    "text": "Atul? Aku dengar. Ambil masa kau.",
    "audio": ""
+  },
+  "mak": {
+   "text": "Atul… Mak ni. Cuti nanti balik ya.",
+   "audio": ""
   }
  }
 };
 
+/* ---------- INSTAGRAM (this phone only) ----------
+   IG_DMS  = this phone's Instagram direct messages
+   IG_AUTO = how each person replies when the reader DMs them
+   Posts, stories and profiles live in each character's instagram.js */
 const INSTA_NAME = "Instagram";
-const INSTA = {
- "users": {
-  "anggun": {
-   "handle": "anggun.omar",
-   "name": "Anggun",
-   "bio": "Guru mengaji 🌙\nKelas dewasa: Isnin & Rabu, lepas Isyak",
-   "followers": 1284,
-   "following": 211,
-   "highlights": [
-    {
-     "title": "Kelas",
-     "who": "anggun",
-     "frames": [
-      {
-       "text": "Hari pertama kelas dewasa.\nSemua orang mula dari alif."
-      },
-      {
-       "text": "30 orang murid 🤍"
-      }
-     ]
-    },
-    {
-     "title": "Masak",
-     "who": "anggun",
-     "frames": [
-      {
-       "text": "Rendang untuk kenduri.\nResipi arwah nenek."
-      }
-     ]
-    }
-   ],
-   "auto": {
-    "keys": [
-     {
-      "keys": [
-       "kelas",
-       "mengaji"
-      ],
-      "say": [
-       {
-        "t": "Kelas dewasa Isnin & Rabu, lepas Isyak 🤍"
-       }
-      ]
-     }
-    ],
-    "fallback": [
-     [
-      {
-       "t": "Terima kasih 🤍"
-      }
-     ],
-     [
-      {
-       "t": "Nanti saya balas ya."
-      }
-     ],
-     [
-      {
-       "t": "Akaun ni… betul ke awak?"
-      }
-     ]
-    ]
-   }
-  },
-  "jebat": {
-   "handle": "jebat.fateh",
-   "name": "Jebat Fateh",
-   "bio": "Reading > talking.\nKL",
-   "followers": 3021,
-   "following": 87,
-   "highlights": [
-    {
-     "title": "Buku",
-     "who": "jebat",
-     "frames": [
-      {
-       "text": "Currently reading:\n3 buku serentak. Jangan tanya."
-      },
-      {
-       "text": "Anggun kata habiskan satu dulu."
-      }
-     ]
-    }
-   ],
-   "auto": {
-    "keys": [
-     {
-      "keys": [
-       "buku",
-       "baca"
-      ],
-      "say": [
-       {
-        "t": "Currently: three. Don't ask."
-       }
-      ]
-     }
-    ],
-    "fallback": [
-     [
-      {
-       "t": "Seen."
-      }
-     ],
-     [
-      {
-       "t": "Ok."
-      }
-     ],
-     [
-      {
-       "t": "Who is this?"
-      }
-     ]
-    ]
-   }
-  },
-  "harun": {
-   "handle": "harun.nila",
-   "name": "Harun",
-   "bio": "Shift 8–4.\nKereta second hand tapi aku punya.",
-   "followers": 402,
-   "following": 156,
-   "highlights": [
-    {
-     "title": "Kereta",
-     "who": "harun",
-     "frames": [
-      {
-       "text": "Hari ambil kunci."
-      },
-      {
-       "text": "Bulan orang pertama naik.\nDia jerit sepanjang jalan."
-      }
-     ]
-    }
-   ],
-   "auto": {
-    "keys": [
-     {
-      "keys": [
-       "kereta"
-      ],
-      "say": [
-       {
-        "t": "kelabu. tapi aku punya."
-       }
-      ]
-     }
-    ],
-    "fallback": [
-     [
-      {
-       "t": "ok"
-      }
-     ],
-     [
-      {
-       "t": "👍"
-      }
-     ],
-     [
-      {
-       "t": "siapa ni"
-      }
-     ]
-    ]
-   }
-  },
-  "nuha": {
-   "handle": "nuha.lari",
-   "name": "Nuha 🏃‍♀️",
-   "bio": "Atlet | Skuad Negeri\nPerlawanan pertama: 5 Dis",
-   "followers": 5310,
-   "following": 342,
-   "highlights": [
-    {
-     "title": "Larian",
-     "who": "nuha",
-     "frames": [
-      {
-       "text": "5:30 pagi.\nTaman tasik."
-      },
-      {
-       "text": "Atul lagi laju.\nJangan bagitahu coach."
-      }
-     ]
-    },
-    {
-     "title": "Skuad",
-     "who": "nuha",
-     "frames": [
-      {
-       "text": "JERSI NEGERI!!!"
-      }
-     ]
-    }
-   ],
-   "auto": {
-    "keys": [
-     {
-      "keys": [
-       "lari",
-       "run",
-       "training"
-      ],
-      "say": [
-       {
-        "t": "6 pagi. jangan lambat 🏃‍♀️"
-       }
-      ]
-     }
-    ],
-    "fallback": [
-     [
-      {
-       "t": "HAHAHA"
-      }
-     ],
-     [
-      {
-       "t": "jom lari esok"
-      }
-     ],
-     [
-      {
-       "t": "wait siapa ni sebenarnya 👀"
-      }
-     ]
-    ]
-   }
-  },
-  "atul": {
-   "handle": "lembayung.atul",
-   "name": "Atul",
-   "bio": "🍃",
-   "followers": 188,
-   "following": 9,
-   "highlights": [
-    {
-     "title": "Langit",
-     "who": "atul",
-     "frames": [
-      {
-       "text": "6:02 pagi."
-      },
-      {
-       "text": "6:47 petang."
-      }
-     ]
-    }
-   ],
-   "auto": {
-    "fallback": [
-     [
-      {
-       "t": "🍃"
-      }
-     ],
-     [
-      {
-       "t": "."
-      }
-     ],
-     [
-      {
-       "t": "?"
-      }
-     ]
-    ]
-   }
-  },
-  "bulan": {
-   "handle": "bulan.satetok",
-   "name": "Bulan 🌙",
-   "bio": "Gerai Sate Ikan Tok 🐟 buka 6 pagi\nBakal budak matrik!",
-   "followers": 967,
-   "following": 480,
-   "highlights": [
-    {
-     "title": "Gerai",
-     "who": "bulan",
-     "frames": [
-      {
-       "text": "Sate ikan RM1 secucuk 🐟"
-      },
-      {
-       "text": "Tok kata senyum sikit\nbaru orang beli."
-      }
-     ]
-    },
-    {
-     "title": "Matrik",
-     "who": "bulan",
-     "frames": [
-      {
-       "text": "DAPAT!!! 😭"
-      }
-     ]
-    }
-   ],
-   "auto": {
-    "keys": [
-     {
-      "keys": [
-       "sate",
-       "gerai",
-       "ikan"
-      ],
-      "say": [
-       {
-        "t": "datang gerai! RM1 secucuk 🐟"
-       }
-      ]
-     }
-    ],
-    "fallback": [
-     [
-      {
-       "t": "hehe 🌙"
-      }
-     ],
-     [
-      {
-       "t": "datang gerai!"
-      }
-     ],
-     [
-      {
-       "t": "eh siapa ni? 👀"
-      }
-     ]
-    ]
-   }
-  }
- },
- "stories": {
-  "nuha": [
+const IG_DMS = [
+ {
+  "between": [
+   "atul",
+   "nuha"
+  ],
+  "messages": [
    {
-    "text": "5:30 pagi.\nTraining hari pertama 🏃‍♀️",
-    "time": "3h"
+    "f": "nuha",
+    "t": "gambar jahitan-jahitan yang atul upload dekat story tu lukis sendiri ke?"
    },
    {
-    "text": "Kaki aku dah tak wujud.",
-    "time": "1h"
-   }
-  ],
-  "bulan": [
-   {
-    "text": "Gerai dah buka! 🐟",
-    "time": "4h"
+    "f": "atul",
+    "t": "Iya"
    },
    {
-    "text": "Abang Jebat betul-betul order 50 cucuk 😭",
-    "time": "2h"
-   }
-  ],
-  "jebat": [
+    "f": "nuha",
+    "t": "cantiknya lukis"
+   },
    {
-    "text": "Sabtu. 8 malam.\nJangan lambat.",
-    "time": "5h"
-   }
-  ],
-  "atul": [
+    "f": "atul",
+    "t": "Kak Bayu ajar"
+   },
    {
-    "text": "lembayung.",
-    "time": "12h"
-   }
-  ],
-  "anggun": [
+    "f": "nuha",
+    "t": "lukis jahitan luka?"
+   },
    {
-    "text": "Kelas dewasa minggu ni:\nIsnin & Rabu lepas Isyak.",
-    "time": "6h"
-   }
-  ],
-  "harun": [
+    "f": "atul",
+    "t": "Jahitan buku"
+   },
    {
-    "text": "Shift habis.\nAmbil Bulan Sabtu ni.",
-    "time": "8h"
+    "f": "nuha",
+    "t": "apa kena-mengena pula dengan jahitan luka"
+   },
+   {
+    "f": "atul",
+    "t": "😗"
    }
   ]
  },
- "posts": [
-  {
-   "id": "p1",
-   "by": "nuha",
-   "caption": "SKUAD NEGERI. 12 tahun aku tunggu benda ni. Terima kasih @jebat.fateh sebab percaya dulu masa semua orang tak percaya.",
-   "place": "Stadium Bukit Jalil",
-   "time": "4 days ago",
-   "likes": [
-    "bulan",
-    "harun",
-    "jebat",
-    "anggun",
-    "atul"
+ {
+  "between": [
+   "atul",
+   "anggun"
+  ],
+  "messages": [
+   {
+    "f": "anggun",
+    "t": "Atul, nak sikit bunga kasturi tak?"
+   },
+   {
+    "f": "atul",
+    "t": "Kak Anggun bagi?"
+   },
+   {
+    "f": "anggun",
+    "t": "Banyak sangat akak tanam ni hahaha. Kalau nak, akak hantar ke rumah Mak kamu"
+   },
+   {
+    "f": "atul",
+    "t": "Boleh. Nanti Atul tanya Mak"
+   },
+   {
+    "f": "anggun",
+    "t": "Okey, apa-apa nanti mesej atau call"
+   }
+  ]
+ },
+ {
+  "between": [
+   "atul",
+   "bulan"
+  ],
+  "messages": [
+   {
+    "f": "atul",
+    "t": "Nak order sate"
+   },
+   {
+    "f": "atul",
+    "t": "20 cucuk"
+   },
+   {
+    "f": "bulan",
+    "t": "Kak Atul cuti sem juga ke?"
+   },
+   {
+    "f": "atul",
+    "t": "Iya"
+   },
+   {
+    "f": "atul",
+    "t": "Kejap lagi Mak datang ambil"
+   },
+   {
+    "f": "bulan",
+    "t": "Kak Atul tak datang?"
+   },
+   {
+    "f": "atul",
+    "t": "Study 😞"
+   },
+   {
+    "f": "bulan",
+    "t": "Baru nak jumpa kak Atul 🙁"
+   }
+  ]
+ }
+];
+const IG_AUTO = {
+ "anggun": {
+  "keys": [
+   {
+    "keys": [
+     "kelas",
+     "mengaji",
+     "daftar"
+    ],
+    "say": [
+     {
+      "t": "Kelas dewasa Isnin & Rabu, lepas isyak 🌙"
+     }
+    ]
+   }
+  ],
+  "fallback": [
+   [
+    {
+     "t": "Terima kasih ❤️"
+    }
    ],
-   "extra": 842,
-   "comments": [
+   [
     {
-     "by": "bulan",
-     "t": "KAK NUHAAAA 😭😭",
-     "time": "4d",
-     "likes": 12
-    },
+     "t": "Nanti saya balas ya."
+    }
+   ],
+   [
     {
-     "by": "harun",
-     "t": "bangga dengan kau",
-     "time": "4d",
-     "likes": 5
-    },
-    {
-     "by": "jebat",
-     "t": "Told you.",
-     "time": "4d",
-     "likes": 9
-    },
-    {
-     "by": "nuha",
-     "t": "@jebat.fateh kau tak pernah cakap pun 🙄",
-     "time": "4d",
-     "likes": 3
-    },
-    {
-     "by": "anggun",
-     "t": "Alhamdulillah. Bangga dengan Nuha 🤍",
-     "time": "4d",
-     "likes": 6
-    },
-    {
-     "by": "atul",
-     "t": "🍃",
-     "time": "3d",
-     "likes": 4
+     "t": "Akaun ni… betul ke awak?"
     }
    ]
-  },
-  {
-   "id": "p2",
-   "by": "bulan",
-   "caption": "Gerai Tok buka 6 pagi! Sate ikan RM1 secucuk 🐟 Datang awal sebelum habis.",
-   "place": "Gerai Tok",
-   "time": "2 days ago",
-   "likes": [
-    "anggun",
-    "jebat",
-    "atul"
+  ]
+ },
+ "jebat": {
+  "keys": [
+   {
+    "keys": [
+     "buku",
+     "baca"
+    ],
+    "say": [
+     {
+      "t": "Currently: three. Don't ask."
+     }
+    ]
+   }
+  ],
+  "fallback": [
+   [
+    {
+     "t": "Seen."
+    }
    ],
-   "extra": 120,
-   "comments": [
+   [
     {
-     "by": "anggun",
-     "t": "Kirim salam Tok.",
-     "time": "2d",
-     "likes": 2
-    },
+     "t": "Hm."
+    }
+   ],
+   [
     {
-     "by": "jebat",
-     "t": "I'll take 50.",
-     "time": "2d",
-     "likes": 14
-    },
-    {
-     "by": "bulan",
-     "t": "@jebat.fateh abang serius ke 😭",
-     "time": "2d"
-    },
-    {
-     "by": "jebat",
-     "t": "Serius. Lunch ofis.",
-     "time": "2d",
-     "likes": 8
-    },
-    {
-     "by": "nuha",
-     "t": "jebat beli 50 aku nak 10",
-     "time": "1d",
-     "likes": 4
+     "t": "Who is this?"
     }
    ]
-  },
-  {
-   "id": "p3",
-   "by": "harun",
-   "caption": "aku punya.",
-   "time": "3 days ago",
-   "likes": [
-    "nuha",
-    "jebat",
-    "bulan",
-    "anggun"
+  ]
+ },
+ "harun": {
+  "keys": [
+   {
+    "keys": [
+     "resipi",
+     "masak",
+     "rendang"
+    ],
+    "say": [
+     {
+      "t": "rahsia chef 😎"
+     }
+    ]
+   }
+  ],
+  "fallback": [
+   [
+    {
+     "t": "ok"
+    }
    ],
-   "extra": 61,
-   "comments": [
+   [
     {
-     "by": "nuha",
-     "t": "WHAT",
-     "time": "3d",
-     "likes": 3
-    },
+     "t": "👍"
+    }
+   ],
+   [
     {
-     "by": "jebat",
-     "t": "Finally.",
-     "time": "3d",
-     "likes": 5
-    },
-    {
-     "by": "bulan",
-     "t": "abang harun bila nak bawa aku jalan2",
-     "time": "3d"
-    },
-    {
-     "by": "harun",
-     "t": "@bulan.satetok sabtu ni",
-     "time": "3d",
-     "likes": 2
-    },
-    {
-     "by": "anggun",
-     "t": "Hati-hati bawa kereta, Harun.",
-     "time": "2d",
-     "likes": 1
+     "t": "siapa ni"
     }
    ]
-  },
-  {
-   "id": "p4",
-   "by": "anggun",
-   "caption": "30 orang anak murid. Setiap huruf ada ceritanya.",
-   "place": "Rumah Ustazah",
-   "time": "5 days ago",
-   "likes": [
-    "bulan",
-    "harun",
-    "atul",
-    "jebat"
+  ]
+ },
+ "nuha": {
+  "keys": [
+   {
+    "keys": [
+     "badminton",
+     "match",
+     "raket"
+    ],
+    "say": [
+     {
+      "t": "5 Disember! datang tau 🏸"
+     }
+    ]
+   }
+  ],
+  "fallback": [
+   [
+    {
+     "t": "HAHAHA"
+    }
    ],
-   "extra": 230,
-   "comments": [
+   [
     {
-     "by": "bulan",
-     "t": "kak anggun cikgu terbaik 🥹",
-     "time": "5d",
-     "likes": 3
-    },
+     "t": "jom main badminton"
+    }
+   ],
+   [
     {
-     "by": "harun",
-     "t": "🤍",
-     "time": "5d"
-    },
-    {
-     "by": "jebat",
-     "t": "Proud of you, Anggun.",
-     "time": "5d",
-     "likes": 2
+     "t": "wait siapa ni sebenarnya 👀"
     }
    ]
-  },
-  {
-   "id": "p5",
-   "by": "atul",
-   "caption": "lembayung.",
-   "time": "1 week ago",
-   "likes": [
-    "nuha",
-    "bulan",
-    "anggun"
-   ],
-   "extra": 41,
-   "comments": [
+  ]
+ },
+ "atul": {
+  "fallback": [
+   [
     {
-     "by": "nuha",
-     "t": "cantik gila",
-     "time": "1w"
-    },
-    {
-     "by": "bulan",
-     "t": "kak atul ambik guna kamera apa",
-     "time": "1w"
-    },
-    {
-     "by": "atul",
-     "t": "@bulan.satetok telefon je.",
-     "time": "1w",
-     "likes": 2
-    }
-   ]
-  },
-  {
-   "id": "p6",
-   "by": "jebat",
-   "caption": "Currently reading. Don't ask how many.",
-   "time": "1 week ago",
-   "likes": [
-    "anggun",
-    "harun"
-   ],
-   "extra": 310,
-   "comments": [
-    {
-     "by": "anggun",
-     "t": "Habiskan dulu yang bulan lepas.",
-     "time": "1w",
-     "likes": 7
-    },
-    {
-     "by": "jebat",
-     "t": "...noted.",
-     "time": "1w",
-     "likes": 4
-    },
-    {
-     "by": "bulan",
-     "t": "abang pinjam satu",
-     "time": "1w"
-    }
-   ]
-  },
-  {
-   "id": "p7",
-   "by": "nuha",
-   "caption": "Partner lari pagi @lembayung.atul. Dia lagi laju dari aku. Jangan bagitahu coach.",
-   "place": "Taman Tasik",
-   "time": "1 week ago",
-   "likes": [
-    "atul",
-    "harun",
-    "bulan"
-   ],
-   "extra": 412,
-   "tagged": [
-    "atul"
-   ],
-   "comments": [
-    {
-     "by": "atul",
-     "t": "🤫",
-     "time": "1w",
-     "likes": 6
-    },
-    {
-     "by": "harun",
-     "t": "atul memang laju dari dulu",
-     "time": "1w",
-     "likes": 2
-    }
-   ]
-  },
-  {
-   "id": "p8",
-   "by": "bulan",
-   "caption": "Alhamdulillah. Tok, Bulan dapat matrik 🌙",
-   "time": "2 weeks ago",
-   "likes": [
-    "anggun",
-    "jebat",
-    "harun",
-    "nuha",
-    "atul"
-   ],
-   "extra": 286,
-   "comments": [
-    {
-     "by": "anggun",
-     "t": "Alhamdulillah, Bulan! Kakak tolong beli barang.",
-     "time": "2w",
-     "likes": 4
-    },
-    {
-     "by": "nuha",
-     "t": "BUDAK KECIK KITA DAH BESAR",
-     "time": "2w",
-     "likes": 9
-    },
-    {
-     "by": "harun",
-     "t": "aku hantar nanti",
-     "time": "2w",
-     "likes": 2
-    },
-    {
-     "by": "jebat",
-     "t": "Kalkulator lama aku kau ambil.",
-     "time": "2w",
-     "likes": 5
-    },
-    {
-     "by": "atul",
-     "t": "tahniah bulan.",
-     "time": "2w",
-     "likes": 3
-    }
-   ]
-  },
-  {
-   "id": "p9",
-   "by": "harun",
-   "caption": "Shift malam habis. Bayar hutang dulu, baru beli kopi.",
-   "time": "2 weeks ago",
-   "likes": [
-    "jebat",
-    "anggun"
-   ],
-   "extra": 33,
-   "comments": [
-    {
-     "by": "jebat",
-     "t": "Tak payah.",
-     "time": "2w",
-     "likes": 3
-    },
-    {
-     "by": "harun",
-     "t": "@jebat.fateh bayar.",
-     "time": "2w",
-     "likes": 6
-    }
-   ]
-  },
-  {
-   "id": "p10",
-   "by": "anggun",
-   "caption": "Masak untuk kenduri. Rendang ikut resipi arwah nenek.",
-   "time": "3 weeks ago",
-   "likes": [
-    "nuha",
-    "bulan",
-    "harun"
-   ],
-   "extra": 154,
-   "comments": [
-    {
-     "by": "nuha",
-     "t": "jemput tak aku",
-     "time": "3w",
-     "likes": 1
-    },
-    {
-     "by": "anggun",
-     "t": "@nuha.lari Nuha datang je.",
-     "time": "3w",
-     "likes": 2
-    },
-    {
-     "by": "bulan",
-     "t": "simpan sikit untuk aku kak",
-     "time": "3w"
-    }
-   ]
-  },
-  {
-   "id": "p11",
-   "by": "atul",
-   "caption": "5k.",
-   "time": "3 weeks ago",
-   "likes": [
-    "nuha"
-   ],
-   "extra": 22,
-   "comments": [
-    {
-     "by": "nuha",
-     "t": "esok lagi 💪",
-     "time": "3w",
-     "likes": 1
-    }
-   ]
-  },
-  {
-   "id": "p12",
-   "by": "jebat",
-   "caption": "Some places stay.",
-   "time": "1 month ago",
-   "likes": [
-    "atul",
-    "harun",
-    "anggun",
-    "bulan",
-    "nuha"
-   ],
-   "extra": 502,
-   "comments": [
-    {
-     "by": "atul",
-     "t": "🍃",
-     "time": "4w",
-     "likes": 5
-    },
-    {
-     "by": "harun",
-     "t": "aku ingat lagi jalan dia",
-     "time": "4w",
-     "likes": 7
-    },
-    {
-     "by": "anggun",
-     "t": "Dia masih dengar.",
-     "time": "4w",
-     "likes": 11
-    }
-   ]
-  }
- ],
- "dms": [
-  {
-   "between": [
-    "bulan",
-    "jebat"
-   ],
-   "messages": [
-    {
-     "d": "2 days ago"
-    },
-    {
-     "f": "bulan",
-     "t": "abang betul ke 50 cucuk"
-    },
-    {
-     "f": "jebat",
-     "t": "Yes. Lunch ofis."
-    },
-    {
-     "f": "bulan",
-     "t": "😭😭 terima kasih abang"
-    },
-    {
-     "f": "bulan",
-     "t": "tok kirim salam"
-    },
-    {
-     "f": "jebat",
-     "t": "Waalaikumussalam. Kirim salam Tok balik."
-    }
-   ]
-  },
-  {
-   "between": [
-    "harun",
-    "nuha"
-   ],
-   "messages": [
-    {
-     "d": "3 days ago"
-    },
-    {
-     "f": "nuha",
-     "t": "kereta warna apa"
-    },
-    {
-     "f": "harun",
-     "t": "kelabu"
-    },
-    {
-     "f": "nuha",
-     "t": "boring"
-    },
-    {
-     "f": "harun",
-     "t": "tapi aku punya"
-    },
-    {
-     "f": "nuha",
-     "t": "ok fair 😭"
-    }
-   ]
-  },
-  {
-   "between": [
-    "anggun",
-    "atul"
-   ],
-   "messages": [
-    {
-     "d": "1 week ago"
-    },
-    {
-     "f": "anggun",
-     "t": "Cantik langit tu, Atul."
-    },
-    {
-     "f": "atul",
-     "t": "terima kasih kak."
-    },
-    {
-     "f": "anggun",
-     "t": "Nanti ajar kakak ambil gambar macam tu."
-    },
-    {
-     "f": "atul",
      "t": "🍃"
     }
-   ]
-  },
-  {
-   "between": [
-    "nuha",
-    "atul"
    ],
-   "messages": [
+   [
     {
-     "d": "Yesterday"
-    },
+     "t": "."
+    }
+   ],
+   [
     {
-     "f": "nuha",
-     "t": "aku tag kau tau"
-    },
-    {
-     "f": "atul",
-     "t": "nampak."
-    },
-    {
-     "f": "atul",
-     "t": "🤫"
+     "t": "?"
     }
    ]
+  ]
+ },
+ "bulan": {
+  "keys": [
+   {
+    "keys": [
+     "sate",
+     "gerai",
+     "ikan"
+    ],
+    "say": [
+     {
+      "t": "Gerai buka 8 malam! RM1 secucuk 🐟"
+     }
+    ]
+   }
+  ],
+  "fallback": [
+   [
+    {
+     "t": "hehe 🌑"
+    }
+   ],
+   [
+    {
+     "t": "datang gerai!"
+    }
+   ],
+   [
+    {
+     "t": "eh siapa ni? 👀"
+    }
+   ]
+  ]
+ },
+ "ehsan": {
+  "fallback": [
+   [
+    {
+     "t": "Kejap, aku dalam kelas"
+    }
+   ],
+   [
+    {
+     "t": "Alright"
+    }
+   ],
+   [
+    {
+     "t": "Bulan? ni kau ke?"
+    }
+   ]
+  ]
+ }
+};
+const IG_EXTRA = {};
+
+/* ---------- MUSIC ----------
+   Paste a YouTube link into "youtube" for each song.
+   "channel" = link to your YouTube channel (button in Music). */
+const MUSIC = {
+ "playlist": "lembayung",
+ "note": "🍃",
+ "channel": "",
+ "channelName": "Pustaka Seri Bayu on YouTube",
+ "songs": [
+  {
+   "title": "Song 1",
+   "artist": "Artist",
+   "youtube": ""
+  },
+  {
+   "title": "Song 2",
+   "artist": "Artist",
+   "youtube": ""
+  },
+  {
+   "title": "Song 3",
+   "artist": "Artist",
+   "youtube": ""
+  },
+  {
+   "title": "Song 4",
+   "artist": "Artist",
+   "youtube": ""
   }
  ]
-};
-
-/* ---------- MUZIK ----------
-   Paste a YouTube link into "youtube" for each song, e.g.
-   {"title": "Song title", "artist": "Artist", "youtube": "https://youtu.be/xxxxxxxxxxx"},
-   "channel" = link to your YouTube channel (button in Muzik). */
-const MUSIC = {
-  playlist: "lembayung",
-  note: "🍃",
-  channel: "",          // e.g. "https://www.youtube.com/@pustakaseribayu"
-  channelName: "Pustaka Seri Bayu on YouTube",
-  songs: [
-    {"title": "Song 1", "artist": "Artist", "youtube": ""},
-    {"title": "Song 2", "artist": "Artist", "youtube": ""},
-    {"title": "Song 3", "artist": "Artist", "youtube": ""},
-    {"title": "Song 4", "artist": "Artist", "youtube": ""},
-  ]
 };
 
 /* ===================================================================== */
@@ -1981,7 +1426,9 @@ function tick(){
   $("#sbTime").textContent = `${h}:${m}`; $("#lockTime").textContent = `${h}:${m}`;
 }
 tick(); setInterval(tick, 15000);
-$("#lockDate").textContent = STORY_DATE;
+const TODAY = (() => { const [y, m, d] = STORY_TODAY.split("-").map(Number); return new Date(y, m - 1, d); })();
+const DAYN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], MONN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+$("#lockDate").textContent = `${DAYN[TODAY.getDay()]}, ${MONN[TODAY.getMonth()]} ${TODAY.getDate()}`;
 
 // lock notification
 (() => {
@@ -2060,7 +1507,7 @@ const ICONS = {
   mesej: { label:"Messages", bg:"linear-gradient(#6ee36e,#2fbf3f)", svg: msgGlyph(34) },
   nota: { label:"Notes", bg:"#fff", svg:`<svg width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="17" fill="#f8c93c"/><g stroke="#d6d6dc" stroke-width="1.2"><path d="M8 29h44M8 38h44M8 47h44"/></g></svg>` },
   galeri: { label:"Photos", bg:"#fff", svg:`<svg width="44" height="44" viewBox="-22 -22 44 44">${["anggun","jebat","harun","nuha","atul","bulan"].map((id,i)=>`<ellipse cx="0" cy="-10" rx="6" ry="11" fill="${P(id).color}" opacity=".9" transform="rotate(${i*60})"/>`).join("")}</svg>` },
-  kalendar: { label:"Calendar", bg:"#fff", svg:`<div style="text-align:center;line-height:1"><div style="color:#e0443e;font-size:9px;font-weight:600">Wednesday</div><div style="color:#111;font-size:30px;font-weight:300;margin-top:2px">11</div></div>` },
+  kalendar: { label:"Calendar", bg:"#fff", svg:`<div style="text-align:center;line-height:1"><div style="color:#e0443e;font-size:9px;font-weight:600">${DAYN[TODAY.getDay()]}</div><div style="color:#111;font-size:30px;font-weight:300;margin-top:2px">${TODAY.getDate()}</div></div>` },
   telefon: { label:"Phone", bg:"linear-gradient(#6ee36e,#2fbf3f)", svg:`<svg width="30" height="30" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>` },
   kamera: { label:"Camera", bg:"linear-gradient(#d9d9de,#a5a5ad)", svg:`<svg width="34" height="34" viewBox="0 0 24 24"><path fill="#333" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9Z"/><circle cx="12" cy="13" r="4.2" fill="#d9d9de"/><circle cx="12" cy="13" r="2.6" fill="#333"/></svg>` },
   lensa: { label: INSTA_NAME, bg: bookGradient(P(OWNER).color), svg:`<svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="19" cy="19" r="12"/><path d="M22.5 12.5a7 7 0 1 0 3 9.5 5.5 5.5 0 1 1-3-9.5z" fill="#fff" stroke="none"/></svg>` },
@@ -2128,7 +1575,7 @@ function openApp(key){
 }
 
 function lastText(c){
-  const m = [...c.messages].reverse().find(x => x.t || x.img); if (!m) return "";
+  const m = [...c.messages].reverse().find(x => x.t || "img" in x); if (!m) return "";
   return (c.group && m.f !== OWNER ? P(m.f).name + ": " : "") + (m.t || "📷 Photo");
 }
 function lastDay(c){ const m = [...c.messages].reverse().find(x => x.d); return m ? m.d.replace(/\s+\d{1,2}:\d{2}.*$/,"") : ""; }
@@ -2158,7 +1605,7 @@ function messagesHTML(c){
     html += `<div class="msg ${mine?"mine":"theirs"}${last?" last":""}${first?" gap":""}">`;
     if (!mine && c.group) html += last ? avatar(m.f,28) : `<span class="sp"></span>`;
     html += `<div class="bw">${!mine && c.group && first ? `<div class="who">${esc(P(m.f).name)}</div>` : ""}`;
-    if (m.img) html += `<button class="bubble pic" data-img="${esc(m.img)}" aria-label="Open photo">${pic(m.img)}<span class="missing">📷</span></button>`;
+    if ("img" in m) html += `<button class="bubble pic"${m.img ? ` data-img="${esc(m.img)}"` : ""} aria-label="Photo">${pic(m.img)}<span class="missing">📷</span></button>`;
     if (m.t){
       const emoji = EMOJI_ONLY.test(m.t) && [...m.t].length <= 6;
       const style = mine && !emoji ? `background:${me.color};color:${me.ink}` : "";
@@ -2206,10 +1653,10 @@ function photoFill(p){
   return `background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), transparent 55%), linear-gradient(160deg, ${c}, #1a1424)`;
 }
 function openCalendar(){
-  const days = [["Sun",8],["Mon",9],["Tue",10],["Wed",11],["Thu",12],["Fri",13],["Sat",14]];
-  const week = days.map(([n,d]) => `<div><div class="dn">${n}</div><div class="dd${d===11?" today":""}">${d}</div></div>`).join("");
+  const week = [0,1,2,3,4,5,6].map(i => { const d = new Date(TODAY); d.setDate(TODAY.getDate() - TODAY.getDay() + i);
+    return `<div><div class="dn">${DAYN[i].slice(0,3)}</div><div class="dd${i === TODAY.getDay() ? " today" : ""}">${d.getDate()}</div></div>`; }).join("");
   const evs = EVENTS.map(e => `<div class="ev"><span class="bar" style="background:${P(e.who).color}"></span><div><div class="w">${esc(e.when)}</div><b>${esc(e.title)}</b></div></div>`).join("");
-  push(`${topNav()}<div class="scroll"><div class="big-title">Calendar</div><div class="cal-head">November 2026</div><div class="week">${week}</div>${evs}</div>`);
+  push(`${topNav()}<div class="scroll"><div class="big-title">Calendar</div><div class="cal-head">${MONN[TODAY.getMonth()]} ${TODAY.getFullYear()}</div><div class="week">${week}</div>${evs || '<p class="empty">No Events</p>'}</div>`);
 }
 
 /* ===================== saved progress (per reader, per phone) ===================== */
@@ -2306,6 +1753,25 @@ function stepPhoto(v, d){ v._i = (v._i + d + PHOTOS.length) % PHOTOS.length; sho
 function refreshGalleries(){ stack.forEach(v => { if (v.querySelector(".gal-grid")) renderGal(v); }); }
 
 /* ===================== LENSA (Instagram-style) ===================== */
+const INSTA = (() => {
+  const D = window.PSB_IG_DATA || {}, users = {}, stories = {}; let posts = [];
+  const fix = (k, p) => !p ? "" : /^(https?:|\/|\.\.\/|data:)/.test(p) ? p : `../${k}-phone/${p}`;
+  const age = t => { const m = String(t || "").match(/(\d+)\s*(minute|hour|day|week|month|year)/i); if (!m) return 0;
+    return +m[1] * ({ minute: 1 / 60, hour: 1, day: 24, week: 168, month: 720, year: 8760 })[m[2].toLowerCase()]; };
+  Object.keys(D).concat(Object.keys(IG_EXTRA)).forEach(k => {
+    const d = D[k] || IG_EXTRA[k]; if (!d || !d.user) return;
+    const u = Object.assign({}, d.user); u.pic = fix(k, u.pic);
+    u.highlights = (u.highlights || []).map(h => Object.assign({}, h, { cover: fix(k, h.cover), frames: (h.frames || []).map(f => Object.assign({}, f, { img: fix(k, f.img) })) }));
+    if (IG_AUTO[k]) u.auto = IG_AUTO[k];
+    users[k] = u;
+    stories[k] = (d.stories || []).map(f => Object.assign({}, f, { img: fix(k, f.img) }));
+    posts = posts.concat((d.posts || []).map(p => Object.assign({}, p, { by: k, img: fix(k, p.img) })));
+    if (u.pic && PEOPLE[k] && !PEOPLE[k].pic) PEOPLE[k].pic = u.pic;
+  });
+  posts.sort((a, b) => age(a.time) - age(b.time));
+  return { users, stories, posts, dms: IG_DMS };
+})();
+if (!PHOTOS.length) INSTA.posts.filter(p => p.by === OWNER).forEach(p => PHOTOS.push({ cap: p.caption, who: OWNER, when: p.time, img: p.img }));
 const IG = INSTA;
 const IG_KEYS = Object.keys(IG.users);
 const IGU = k => IG.users[k] || { handle: k, name: P(k).name, bio: "", followers: 0, following: 0 };
