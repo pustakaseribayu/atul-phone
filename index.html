@@ -1761,7 +1761,8 @@ const INSTA = (() => {
   Object.keys(D).concat(Object.keys(IG_EXTRA)).forEach(k => {
     const d = D[k] || IG_EXTRA[k]; if (!d || !d.user) return;
     const u = Object.assign({}, d.user); u.pic = fix(k, u.pic);
-    u.highlights = (u.highlights || []).map(h => Object.assign({}, h, { cover: fix(k, h.cover), frames: (h.frames || []).map(f => Object.assign({}, f, { img: fix(k, f.img) })) }));
+    u.highlights = (u.highlights || []).map(h => { const fr = (h.frames || []).map(f => Object.assign({}, f, { img: fix(k, f.img) }));
+      return Object.assign({}, h, { cover: fix(k, h.cover) || (fr.find(f => f.img) || {}).img || "", frames: fr }); });
     if (IG_AUTO[k]) u.auto = IG_AUTO[k];
     users[k] = u;
     stories[k] = (d.stories || []).map(f => Object.assign({}, f, { img: fix(k, f.img) }));

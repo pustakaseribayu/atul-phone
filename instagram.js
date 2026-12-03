@@ -3,11 +3,13 @@
    This one file is shown on ALL SIX phones. Edit it here only, once.
 
    ADDING A PICTURE
-   1. Upload the picture into this repository, inside a folder called ig
-      (Add file > Upload files). Name it simply, e.g. rendang.jpg
+   1. Upload the picture into this repository (Add file > Upload files).
+      Name it simply, all lowercase, no spaces, e.g. rendang.jpg
    2. Find the empty  "img": ""  next to the "idea" that describes it.
-   3. Type the name inside the quotes:  "img": "ig/rendang.jpg"
+   3. Type the name inside the quotes:  "img": "rendang.jpg"
    4. Commit changes. Wait 2 minutes. All six phones update.
+   Profile picture goes in "pic". A highlight circle uses its first picture
+   automatically ("cover" only if you want a different one).
 
    "idea" is a note for you. Readers never see it.
    ===================================================================== */
