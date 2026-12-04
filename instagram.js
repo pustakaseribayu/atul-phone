@@ -20,36 +20,36 @@ PSB_IG("atul", {
   user: {
     "handle": "lembayung.atul",
     "name": "Nazatul 🍃",
-    "pic": "",
+    "pic": "https://images.pexels.com/photos/13106042/pexels-photo-13106042.jpeg?auto=compress&cs=tinysrgb&w=400",
     "pic_idea": "Tiada gambar / gambar buku / gambar bunga / gambar ubat (bakal doktor)",
     "bio": "🩺",
     "followers": 188,
     "following": 9,
     "highlights": [   // the circles under the bio
       {"title": "Langit", "cover": "", "frames": [
-        {"text": "🌻", "img": "", "idea": "Gambar langit biru"},
-        {"text": "🌧️", "img": "", "idea": "Gambar langit hujan"},
-        {"text": "", "img": "", "idea": "Gambar langit senja"},
+        {"text": "🌻", "img": "https://images.pexels.com/photos/7501539/pexels-photo-7501539.jpeg?auto=compress&cs=tinysrgb&w=1080", "idea": "Gambar langit biru"},
+        {"text": "🌧️", "img": "https://images.pexels.com/photos/17845885/pexels-photo-17845885.jpeg?auto=compress&cs=tinysrgb&w=1080", "idea": "Gambar langit hujan"},
+        {"text": "", "img": "https://images.pexels.com/photos/6034629/pexels-photo-6034629.jpeg?auto=compress&cs=tinysrgb&w=1080", "idea": "Gambar langit senja"},
       ]},
       {"title": "💊🩺", "cover": "", "frames": [
-        {"text": "", "img": "", "idea": "Gambar lab coat"},
-        {"text": "", "img": "", "idea": "Gambar ubat"},
-        {"text": "", "img": "", "idea": "Gambar assignment / buku belajar"},
-        {"text": "", "img": "", "idea": "Gambar penunu bunsen / bikar / tabung uji"},
-        {"text": "", "img": "", "idea": "Gambar jenis-jenis jahitan (medical)"},
+        {"text": "", "img": "https://images.pexels.com/photos/33474165/pexels-photo-33474165.jpeg?auto=compress&cs=tinysrgb&w=1080", "idea": "Gambar lab coat"},
+        {"text": "", "img": "https://images.pexels.com/photos/9574330/pexels-photo-9574330.jpeg?auto=compress&cs=tinysrgb&w=1080", "idea": "Gambar ubat"},
+        {"text": "", "img": "https://images.pexels.com/photos/37065064/pexels-photo-37065064.jpeg?auto=compress&cs=tinysrgb&w=1080", "idea": "Gambar assignment / buku belajar"},
+        {"text": "", "img": "https://images.pexels.com/photos/9243553/pexels-photo-9243553.jpeg?auto=compress&cs=tinysrgb&w=1080", "idea": "Gambar penunu bunsen / bikar / tabung uji"},
+        {"text": "", "img": "https://images.pexels.com/photos/39256799/pexels-photo-39256799.jpeg?auto=compress&cs=tinysrgb&w=1080", "idea": "Gambar jenis-jenis jahitan (medical)"},
       ]},
     ]
   },
 
   // ---------- STORIES (the ring around the profile picture) ----------
   stories: [
-    {"text": "", "img": "", "idea": "Gambar langit merah-merah atau ungu-ungu", "time": "10h"},
+    {"text": "", "img": "https://images.pexels.com/photos/30067522/pexels-photo-30067522.jpeg?auto=compress&cs=tinysrgb&w=1080", "idea": "Gambar langit merah-merah atau ungu-ungu", "time": "10h"},
   ],
 
   // ---------- POSTS (newest first) ----------
   posts: [
     {
-      "img": "",   "idea": "Gambar langit cantik dari balkoni kolej",
+      "img": "https://images.pexels.com/photos/33305958/pexels-photo-33305958.jpeg?auto=compress&cs=tinysrgb&w=1080",   "idea": "Gambar langit cantik dari balkoni kolej",
       "caption": "🌇",
       "time": "6 days ago",
       "likes": ["jebat"], "extra": 53,
@@ -60,7 +60,7 @@ PSB_IG("atul", {
       ]
     },
     {
-      "img": "",   "idea": "Gambar dalam lab / lab coat",
+      "img": "https://images.pexels.com/photos/6608508/pexels-photo-6608508.jpeg?auto=compress&cs=tinysrgb&w=1080",   "idea": "Gambar dalam lab / lab coat",
       "caption": "Belajar 🧪",
       "time": "3 weeks ago",
       "likes": ["anggun"], "extra": 72,
