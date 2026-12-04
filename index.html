@@ -210,6 +210,7 @@ button:focus-visible{outline:2px solid #7A86C8; outline-offset:2px; border-radiu
 .viewer .img.has{aspect-ratio:auto; height:70%}
 .viewer .img.has img{object-fit:contain; background:#000}
 .wall-img{position:absolute; inset:0; z-index:3; background:#000}
+.wall-img::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.34) 0%, rgba(0,0,0,.08) 38%, rgba(0,0,0,0) 60%, rgba(0,0,0,.22) 100%)}
 .bubble.pic{position:relative; width:210px; height:260px; padding:0; overflow:hidden; background:var(--bubble); display:block}
 .bubble.pic .missing{position:absolute; inset:0; display:grid; place-items:center; font-size:30px; opacity:.4}
 .bubble.pic img{z-index:1}
@@ -717,7 +718,7 @@ const OWNER = "atul";
 const PASSCODE = "0160";
 const PASSCODE_HINT = "Hint: the night Bayu wrote about me.";
 const STORY_TODAY = "2026-10-14";   // the phone's "today" (year-month-day): sets the lock screen date and Calendar
-const WALLPAPER = "";   // e.g. "pics/wallpaper.jpg"  (leave empty for the book-spine wallpaper)
+const WALLPAPER = "https://images.pexels.com/photos/36925992/pexels-photo-36925992.jpeg?auto=compress&cs=tinysrgb&w=1170&h=2532&fit=crop";   // e.g. "pics/wallpaper.jpg"  (leave empty for the book-spine wallpaper)
 
 // Contacts. "hidden": true = appears in chats but not in the Contacts list
 const PEOPLE = {
@@ -1369,6 +1370,31 @@ const MUSIC = {
  "channel": "",
  "channelName": "Pustaka Seri Bayu on YouTube",
  "songs": [
+  {
+   "title": "River Flows in You",
+   "artist": "Yiruma",
+   "youtube": "https://www.youtube.com/watch?v=7maJOI3QMu0"
+  },
+  {
+   "title": "Clair de Lune",
+   "artist": "Claude Debussy",
+   "youtube": "https://www.youtube.com/watch?v=X-Xxqt6Xdio"
+  },
+  {
+   "title": "Comptine d’un autre été",
+   "artist": "Yann Tiersen",
+   "youtube": "https://www.youtube.com/watch?v=e6Po2lDHD1I"
+  },
+  {
+   "title": "Bloom",
+   "artist": "The Paper Kites",
+   "youtube": "https://www.youtube.com/watch?v=8inJtTG_DuU"
+  },
+  {
+   "title": "Bertaut",
+   "artist": "Nadin Amizah",
+   "youtube": "https://www.youtube.com/watch?v=HyhLsy6b0XI"
+  },
   {
    "title": "Multo",
    "artist": "Cup Of Joe",
