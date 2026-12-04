@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Telefon Jebat</title>
+<title>Telefon Atul</title>
 <style>
 :root{
   --page:#d8d3e2; --surface:#ffffff; --surface2:#f2f2f7; --text:#111114; --muted:#8a8a93;
@@ -718,7 +718,7 @@ const OWNER = "atul";
 const PASSCODE = "0160";
 const PASSCODE_HINT = "Hint: the night Bayu wrote about me.";
 const STORY_TODAY = "2026-10-14";   // the phone's "today" (year-month-day): sets the lock screen date and Calendar
-const WALLPAPER = "https://images.pexels.com/photos/36925992/pexels-photo-36925992.jpeg?auto=compress&cs=tinysrgb&w=1170&h=2532&fit=crop";   // e.g. "pics/wallpaper.jpg"  (leave empty for the book-spine wallpaper)
+const WALLPAPER = "wallpaper.jpg";   // e.g. "pics/wallpaper.jpg"  (leave empty for the book-spine wallpaper)
 
 // Contacts. "hidden": true = appears in chats but not in the Contacts list
 const PEOPLE = {
@@ -1449,7 +1449,8 @@ $("#spines").innerHTML = ["anggun","jebat","harun","nuha","atul","bulan"]
   .map((id,i) => id === OWNER
     ? `<div class="spine" style="background:${P(id).color};height:100%;box-shadow:inset -6px 0 0 rgba(0,0,0,.18),0 0 22px ${P(id).color}"></div>`
     : `<div class="spine" style="background:${P(id).color};height:${heights[i]}%"></div>`).join("");
-if (WALLPAPER) $(".wall").insertAdjacentHTML("afterbegin", `<span class="wall-img">${pic(WALLPAPER)}</span>`);
+if (WALLPAPER){ $(".wall").insertAdjacentHTML("afterbegin", `<span class="wall-img">${pic(WALLPAPER)}</span>`);
+  const wi = $(".wall-img img"); if (wi) wi.onerror = () => { const s = $(".wall-img"); if (s) s.remove(); }; }   // picture missing: fall back to the book-spine wallpaper
 
 // clock
 function tick(){
